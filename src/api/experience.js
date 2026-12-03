@@ -60,17 +60,23 @@ export async function sendExperience({ key, model, text, signal }) {
   return data
 }
 
-export async function fetchExperienceModels() {
-  try {
-    const response = await fetch(`${API_BASE}/pricing`)
-    if (!response.ok) return []
-    const data = await response.json()
-    if (data && data.status === false) return []
-    const list = data?.data || data?.models || []
-    return list
-      .map((m) => ({ id: m.model_name, name: m.model_name }))
-      .filter((m) => m.id)
-  } catch (e) {
-    return []
+export async function fetchExperienceModels(token) {
+  // 模型列表按 key 收敛：转发 new-api /v1/models（TokenAuth），返回该 key
+  // 所属分组 + model_limits 过滤后的模型。无 key 时不请求。
+  if (!token) return []
+  const response = await fetch(`${API_BASE}/experience/models`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token })
+  })
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}))
+    throw new Error(err?.message || err?.detail || `模型列表获取失败 (${response.status})`)
   }
+  const data = await response.json()
+  if (data && data.status === false) {
+    throw new Error(data.message || '模型列表获取失败')
+  }
+  const ids = data?.models || []
+  return ids.map((id) => ({ id, name: id }))
 }

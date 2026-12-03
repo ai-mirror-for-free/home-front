@@ -88,10 +88,12 @@
                 v-model="selectedModel"
                 :options="modelList"
                 :loading="modelsLoading"
-                placeholder="输入关键字搜索模型（如 gemini）"
+                :disabled="!key"
+                :placeholder="key ? '输入关键字搜索模型（如 gemini）' : '请先输入并查询 Key 后选择模型'"
               />
+              <div v-if="modelsError" class="warn-tip">{{ modelsError }}</div>
             </div>
-            <button class="btn btn-ghost btn-sm" @click="loadModels" :disabled="modelsLoading">刷新</button>
+            <button class="btn btn-ghost btn-sm" @click="loadModels" :disabled="modelsLoading || !key">刷新</button>
             <button class="btn btn-ghost btn-sm" @click="clearChat">清空</button>
           </div>
 
@@ -158,6 +160,7 @@ const balanceError = ref('')
 const modelList = ref([])
 const selectedModel = ref('')
 const modelsLoading = ref(false)
+const modelsError = ref('')
 
 const messages = ref([])
 const chatInput = ref('')
@@ -210,6 +213,9 @@ function handleExpire() {
   key.value = ''
   keyExpiresAt.value = 0
   balance.value = null
+  modelList.value = []
+  selectedModel.value = ''
+  modelsError.value = ''
 }
 
 function clearKey() {
@@ -217,6 +223,9 @@ function clearKey() {
   key.value = ''
   keyExpiresAt.value = 0
   balance.value = null
+  modelList.value = []
+  selectedModel.value = ''
+  modelsError.value = ''
   balanceError.value = ''
 }
 
@@ -229,6 +238,8 @@ async function fetchBalance() {
   balanceError.value = ''
   try {
     balance.value = await checkQuota(trimmed)
+    // key 验通后才拉该 key 的可用模型（按分组收敛）
+    loadModels()
   } catch (e) {
     balanceError.value = e.message || '查询失败'
     balance.value = null
@@ -238,16 +249,29 @@ async function fetchBalance() {
 }
 
 async function loadModels() {
+  // 模型列表按 key 收敛（2026-12）：无 key 不请求、不展示任何模型
+  const token = (key.value || '').trim()
+  if (!token) {
+    modelList.value = []
+    selectedModel.value = ''
+    modelsError.value = ''
+    return
+  }
   modelsLoading.value = true
+  modelsError.value = ''
   try {
-    const list = sortModels(await fetchExperienceModels())
+    const list = sortModels(await fetchExperienceModels(token))
     modelList.value = list
-    if (list.length && !selectedModel.value) {
-      const first = list[0]
-      selectedModel.value = first.id || ''
+    if (!list.length) {
+      selectedModel.value = ''
+      modelsError.value = '该 Key 暂无可使用模型'
+    } else if (!list.some((m) => m.id === selectedModel.value)) {
+      selectedModel.value = list[0].id || ''
     }
   } catch (e) {
     modelList.value = []
+    selectedModel.value = ''
+    modelsError.value = e.message || '模型列表获取失败'
   } finally {
     modelsLoading.value = false
   }
@@ -339,7 +363,7 @@ onMounted(() => {
     } catch (e) {}
     scheduleExpire()
   }
-  loadModels()
+  if (key.value) loadModels()
 })
 </script>
 
