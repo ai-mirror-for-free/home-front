@@ -33,11 +33,14 @@ export async function checkQuota(token) {
   })
   if (!response.ok) {
     const err = await response.json().catch(() => ({}))
-    throw new Error(err?.message || `查询失败 (${response.status})`)
+    // 429 的 detail 是后端防护中间件写死的一句脏话，不能直接显示给用户
+    if (response.status === 429) throw new Error('请求过于频繁，请稍后再试')
+    throw new Error(err?.message || err?.error || `查询失败 (${response.status})`)
   }
   const data = await response.json()
   if (data && data.status === false) {
-    throw new Error(data.message || '查询失败')
+    // 后端失败体历史上只有 error 字段，前端只读 message 导致真原因被吞成「查询失败」
+    throw new Error(data.message || data.error || '查询失败')
   }
   return data
 }

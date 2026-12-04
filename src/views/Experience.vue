@@ -33,7 +33,7 @@
                 :type="showKey ? 'text' : 'password'"
                 v-model="key"
                 class="input-field"
-                placeholder="请输入你的 API Key（sk-...）"
+                placeholder="请输入你的 API Key（48 位字符，带不带 sk- 前缀都行）"
                 @input="onKeyInput"
               />
               <button type="button" class="toggle-btn" @click="showKey = !showKey">
