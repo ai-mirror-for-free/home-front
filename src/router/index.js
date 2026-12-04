@@ -6,9 +6,8 @@ import ForgotPassword from '../views/ForgotPassword.vue'
 import UserProfile from '../views/UserProfile.vue'
 import Models from '../views/Models.vue'
 import Pricing from '../views/Pricing.vue'
-import Plans from '../views/Plans.vue'
+import ApiPlans from '../views/ApiPlans.vue'
 import BillingRules from '../views/BillingRules.vue'
-import Experience from '../views/Experience.vue'
 import Invite from '../views/Invite.vue'
 import Feedback from '../views/Feedback.vue'
 
@@ -50,19 +49,25 @@ const routes = [
     component: Pricing
   },
   {
+    // API 套餐 + 在线体验合并成一页，与「个人中心」同级
+    path: '/plans-api',
+    name: 'ApiPlans',
+    component: ApiPlans
+  },
+  {
+    // 老的「套餐介绍」页已并入定价方案，保留路径做重定向（收藏夹 / 搜索引擎快照）
     path: '/plans',
-    name: 'Plans',
-    component: Plans
+    redirect: (to) => (to.hash === '#api' ? { path: '/plans-api' } : { path: '/pricing' })
+  },
+  {
+    // 老的体验中心已并入 API 套餐页的「在线体验」
+    path: '/experience',
+    redirect: { path: '/plans-api', query: { tab: 'experience' } }
   },
   {
     path: '/billing-rules',
     name: 'BillingRules',
     component: BillingRules
-  },
-  {
-    path: '/experience',
-    name: 'Experience',
-    component: Experience
   },
   {
     path: '/invite',

@@ -182,30 +182,8 @@
           </div>
         </div>
 
-        <!-- 第三列：API 套餐介绍（上） + 反馈与工单（下） -->
+        <!-- 第三列：反馈与工单 -->
         <div class="card-column">
-
-        <!-- API 套餐介绍卡片 -->
-        <div class="card api-plan-card">
-          <div class="card-header">
-            <h2 class="card-title">API 套餐介绍</h2>
-          </div>
-          <div class="card-body">
-            <p class="api-plan-desc">
-              如果您需要 API 自行接入自己的 AI 应用，或用于开发、自动化脚本、批量调用等场景，请购买 API 套餐。
-            </p>
-            <ul class="api-plan-features">
-              <li>支持 Claude，OpenAI，Gemini 等多模型</li>
-              <li>按 Token 实时计费，余额永久有效</li>
-              <li>高并发稳定可用，提供详细调用日志</li>
-            </ul>
-            <div class="api-plan-actions">
-              <button @click="goToExperience" class="btn btn-outline">
-                前往体验中心
-              </button>
-            </div>
-          </div>
-        </div>
 
         <!-- 反馈与工单卡片：始终占位（加载中显示骨架），避免刷新时卡片「后弹出」引起整页跳动 -->
         <div
@@ -363,10 +341,6 @@ const goToClaudeMirror = () => {
   } else {
     alert('用户未登录或缺少访问令牌');
   }
-}
-
-const goToExperience = () => {
-  router.push('/experience')
 }
 
 // 获取用户额度信息
@@ -566,17 +540,12 @@ function goToInvite() {
   margin: 0 auto;
 }
 
-/* 第三列：API 套餐（上）+ 反馈与工单（下）。
-   API 卡 flex:1 吃掉剩余高度，保证「无反馈权限用户」看到的列高与原来一致。 */
+/* 第三列：反馈与工单（API 套餐已提升为顶部导航「API 套餐」，不再绑定登录态展示） */
 .card-column {
   display: flex;
   flex-direction: column;
   gap: 24px;
   min-height: 100%;
-}
-
-.card-column > .api-plan-card {
-  flex: 1 1 auto;
 }
 
 .card {
@@ -1036,63 +1005,6 @@ function goToInvite() {
   .invite-actions .btn {
     flex-basis: 100%;
   }
-}
-
-/* API 套餐卡片（2026-11-19：去掉渐变主题，与其它白底卡片保持统一） */
-.api-plan-card {
-  grid-column: span 1;
-  position: relative;
-}
-
-.api-plan-card .card-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-primary);
-}
-
-.api-plan-desc {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 18px;
-}
-
-.api-plan-features {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.api-plan-features li {
-  position: relative;
-  padding-left: 24px;
-  color: var(--text-primary);
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-.api-plan-features li::before {
-  content: '✦';
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--color-accent);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.api-plan-actions {
-  display: flex;
-  justify-content: stretch;
-}
-
-/* 与「开始聊天」同形：整行大按钮，白色描边 */
-.api-plan-actions .btn {
-  width: 100%;
 }
 
 /* 兑换码卡片样式 */

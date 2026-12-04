@@ -1,10 +1,10 @@
 <template>
-  <main class="experience-page">
+  <main class="experience-page" :class="{ 'is-embedded': embedded }">
     <div class="orb" style="width:500px;height:500px;background:radial-gradient(circle,rgba(139,115,85,0.08) 0%,transparent 70%);top:0;right:0;pointer-events:none;"></div>
     <div class="orb" style="width:500px;height:500px;background:radial-gradient(circle,rgba(166,144,118,0.08) 0%,transparent 70%);bottom:0;left:0;pointer-events:none;"></div>
 
     <div class="container">
-      <div class="page-header">
+      <div v-if="!embedded" class="page-header">
         <span class="tag tag-cyan">API 体验</span>
         <h1 class="page-title">API 体验中心</h1>
         <p class="page-desc">仅供 API 用户测试 API 调用效果，请输入你的 API Key 查询余额并体验模型单轮对话，支持图片输出。Key 仅保存在本地，过期自动清除。</p>
@@ -144,6 +144,11 @@ import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { getStoredKey, setStoredKey, clearStoredKey, checkQuota, sendExperience, fetchExperienceModels } from '@/api/experience'
 import ModelCombobox from '@/components/ModelCombobox.vue'
 import { sortModels } from '@/utils/modelSort'
+
+// embedded：作为「API 套餐」页的一个 tab 内嵌时使用，隐藏本页自己的大标题与上下留白
+defineProps({
+  embedded: { type: Boolean, default: false }
+})
 
 const KEY_DEFAULT_TTL = 60 * 60 * 1000
 
@@ -374,6 +379,12 @@ onMounted(() => {
   position: relative;
   overflow: hidden;
   min-height: 100vh;
+}
+/* 内嵌模式（/plans-api?tab=experience）：去掉整页留白与最小高度，交给父页控制 */
+.experience-page.is-embedded {
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 0;
 }
 
 .page-header {

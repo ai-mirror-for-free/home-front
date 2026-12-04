@@ -17,7 +17,7 @@
         <div class="hero-cta">
           <button v-if="isLoggedIn" class="btn btn-primary btn-lg" @click="handleTryNow">立即体验</button>
           <RouterLink v-else to="/login" class="btn btn-primary btn-lg">立即体验</RouterLink>
-          <RouterLink to="/plans" class="btn btn-outline btn-lg">套餐介绍</RouterLink>
+          <RouterLink to="/pricing" class="btn btn-outline btn-lg">定价方案</RouterLink>
           <RouterLink to="/models" class="btn btn-outline btn-lg">查看所有模型</RouterLink>
         </div>
         <div class="hero-stats">
@@ -64,7 +64,7 @@
               <li>采用额度制，无 5 小时额度限制</li>
               <li>登录账号即可使用，无需信用卡</li>
             </ul>
-            <RouterLink to="/plans#mirror" class="plan-preview-link">了解镜像服务 →</RouterLink>
+            <RouterLink to="/pricing" class="plan-preview-link">了解镜像服务 →</RouterLink>
           </div>
 
           <div class="plan-preview card">
@@ -80,12 +80,12 @@
               <li>高并发 · 批量脚本调用 · 自定义后端接入</li>
               <li>按官方原价计费，可前往各厂商官网查询</li>
             </ul>
-            <RouterLink to="/plans#api" class="plan-preview-link">了解 API 服务 →</RouterLink>
+            <RouterLink to="/plans-api" class="plan-preview-link">了解 API 套餐 →</RouterLink>
           </div>
         </div>
 
         <div class="section-cta">
-          <RouterLink to="/plans" class="btn btn-primary btn-lg">查看完整套餐介绍</RouterLink>
+          <RouterLink to="/pricing" class="btn btn-primary btn-lg">查看定价方案</RouterLink>
         </div>
       </div>
     </section>
