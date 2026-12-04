@@ -34,7 +34,7 @@
     <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="floating-icon floating-icon-text" title="点击购买">
       <span class="floating-icon-emoji">🛒</span>
     </a>
-    <!-- 反馈入口：仅登录 + 灰度白名单显示（后端 /api/tickets/entry 判定）；放最下方 -->
+    <!-- 反馈入口：登录后显示（后端 /api/tickets/entry 判定，总开关关闭时隐藏）；放最下方 -->
     <button
       v-if="showFeedback"
       class="floating-icon feedback-icon"
@@ -65,7 +65,7 @@ const copied = ref(false)
 const router = useRouter()
 const userStore = useUserStore()
 
-// 灰度反馈入口：未登录 / 非白名单都静默隐藏
+// 反馈入口：未登录 / 总开关关闭都静默隐藏
 const showFeedback = ref(false)
 const ticketUnread = ref(0)
 

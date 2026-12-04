@@ -12,8 +12,8 @@
 
       <div v-else-if="!entry.enabled" class="state-box locked">
         <div class="locked-icon">🔒</div>
-        <h3>反馈功能内测中</h3>
-        <p>该功能正在小范围灰度测试，暂未对你的账号开放。</p>
+        <h3>反馈功能维护中</h3>
+        <p>反馈功能暂时关闭，恢复后即可正常提交。</p>
         <button class="btn btn-outline" @click="goHome">返回首页</button>
       </div>
 

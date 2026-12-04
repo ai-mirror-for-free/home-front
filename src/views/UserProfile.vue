@@ -182,7 +182,7 @@
           </div>
         </div>
 
-        <!-- 第三列：API 套餐介绍（上） + 反馈与工单（下，灰度用户可见） -->
+        <!-- 第三列：API 套餐介绍（上） + 反馈与工单（下） -->
         <div class="card-column">
 
         <!-- API 套餐介绍卡片 -->
@@ -229,14 +229,14 @@
               <div class="feedback-intro-icon">💬</div>
               <div class="feedback-intro-main">
                 <div class="feedback-intro-title">
-                  {{ feedbackEntry.enabled ? '遇到问题？直接提工单' : '功能测试中，敬请期待' }}
+                  {{ feedbackEntry.enabled ? '遇到问题？直接提工单' : '功能维护中，敬请期待' }}
                 </div>
                 <p v-if="feedbackEntry.enabled" class="feedback-intro-desc">
                   建议带上截图和报错文字，定位会快很多。图片与附件自工单关闭起保留 30 天，
                   超期后只保留文字内容。
                 </p>
                 <p v-else class="feedback-intro-desc">
-                  反馈工单正在小范围灰度测试，后续会逐步对所有用户开放。
+                  反馈工单暂时关闭，恢复后可直接在这里提交。
                 </p>
               </div>
             </div>
@@ -450,7 +450,7 @@ onMounted(() => {
   }
 })
 
-// 反馈入口（灰度白名单可用；非白名单展示置灰版「测试中」）
+// 反馈入口（全量开放；仅总开关关闭时展示置灰版「维护中」）
 // 卡片始终渲染：loaded 为 false 时显示骨架，避免「先没有卡片、后弹出」造成整页跳动
 const feedbackEntry = reactive({ enabled: false, unread: 0 })
 const feedbackLoaded = ref(false)
@@ -1315,7 +1315,7 @@ function goToInvite() {
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--text-secondary);
-  /* 固定 3 行高度：白名单 3 行文案、非白名单 2 行、骨架 1 行，卡片高度保持一致 */
+  /* 固定 3 行高度：可用 3 行文案、维护中 2 行、骨架 1 行，卡片高度保持一致 */
   min-height: 5.1em;
 }
 
@@ -1405,7 +1405,7 @@ function goToInvite() {
   box-shadow: none;
 }
 
-/* 非灰度用户：整卡置灰 + 文案「功能测试中，敬请期待」 */
+/* 总开关关闭：整卡置灰 + 文案「功能维护中，敬请期待」 */
 .feedback-card.is-disabled .feedback-intro-icon,
 .feedback-card.is-disabled .feedback-intro-title,
 .feedback-card.is-disabled .feedback-intro-desc {
