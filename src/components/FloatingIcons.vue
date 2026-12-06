@@ -1,5 +1,17 @@
 <template>
   <div class="floating-icons">
+    <!-- 反馈入口：登录后显示（后端 /api/tickets/entry 判定，总开关关闭时隐藏）；置于最上方 -->
+    <button
+      v-if="showFeedback"
+      class="floating-icon feedback-icon"
+      title="遇到问题"
+      @click="goFeedback"
+    >
+      <span class="floating-icon-emoji">💬</span>
+      <span v-if="ticketUnread" class="feedback-badge">
+        {{ ticketUnread > 9 ? '9+' : ticketUnread }}
+      </span>
+    </button>
     <div class="icon-wrapper">
       <div class="floating-icon" :class="{ active: showQQPopup }" title="加入QQ群" @click="toggleQQPopup">
         <img src="/icon/QQ.svg" alt="QQ" />
@@ -34,18 +46,6 @@
     <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="floating-icon floating-icon-text" title="点击购买">
       <span class="floating-icon-emoji">🛒</span>
     </a>
-    <!-- 反馈入口：登录后显示（后端 /api/tickets/entry 判定，总开关关闭时隐藏）；放最下方 -->
-    <button
-      v-if="showFeedback"
-      class="floating-icon feedback-icon"
-      title="意见反馈"
-      @click="goFeedback"
-    >
-      <span class="floating-icon-emoji">💬</span>
-      <span v-if="ticketUnread" class="feedback-badge">
-        {{ ticketUnread > 9 ? '9+' : ticketUnread }}
-      </span>
-    </button>
   </div>
 </template>
 

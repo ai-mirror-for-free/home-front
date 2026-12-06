@@ -13,6 +13,8 @@
         <li><RouterLink to="/plans-api" class="nav-link">API 套餐</RouterLink></li>
         <li><RouterLink to="/billing-rules" class="nav-link">计费规则</RouterLink></li>
         <li><RouterLink to="/profile" class="nav-link">个人中心</RouterLink></li>
+        <!-- 遇到问题：与个人中心同级；未登录也显示，点击由路由守卫踢到 /login 并回跳 -->
+        <li><RouterLink to="/feedback" class="nav-link">遇到问题</RouterLink></li>
       </ul>
 
       <!-- Actions -->
@@ -75,10 +77,10 @@
       <RouterLink to="/plans-api" class="mobile-link" @click="mobileOpen=false">API 套餐</RouterLink>
       <RouterLink to="/billing-rules" class="mobile-link" @click="mobileOpen=false">计费规则</RouterLink>
       <RouterLink to="/profile" class="mobile-link" @click="mobileOpen=false">个人中心</RouterLink>
+      <RouterLink to="/feedback" class="mobile-link" @click="mobileOpen=false">遇到问题</RouterLink>
 
       <template v-if="userStore.state.isLoggedIn">
         <RouterLink to="/invite" class="mobile-link" @click="mobileOpen=false">我的邀请</RouterLink>
-        <RouterLink to="/feedback" class="mobile-link" @click="mobileOpen=false">我要反馈</RouterLink>
         <div class="mobile-actions">
           <button @click="handleLogoutAndCloseMenu" class="btn btn-primary" style="width:100%;justify-content:center">退出登录</button>
         </div>

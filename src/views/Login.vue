@@ -91,7 +91,7 @@
 
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user' // 导入用户状态管理
 import { resetRefreshFailureStreak } from '@/utils/tokenRefresh' // 登录成功重置静默续期熔断计数
 import {
@@ -101,6 +101,7 @@ import {
 } from '@/utils/loginRateLimit'
 
 const router = useRouter()
+const route = useRoute()
 const { login } = useUserStore() // 解构出login方法
 const form = ref({ email: '', password: '' })
 const showPwd = ref(false)
@@ -240,7 +241,12 @@ async function handleLogin() {
 
     // 登录成功后整页跳转（而非 SPA 路由）：确保所有页面/组件重新初始化，
     // 不残留登录前的旧数据（未读数、工单列表缓存等）。
-    window.location.href = '/profile'
+    // 若有 redirect（路由守卫带上来的原目标，如 /feedback），登录后回到该页；
+    // 只接受站内相对路径（'/' 开头且非 '//'），避免开放重定向。
+    const rawRedirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
+    const redirectTarget =
+      rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/profile'
+    window.location.href = redirectTarget
   } catch (e) {
     console.error('Login error:', e)
     // 限流文案已由倒计时接管（见 displayError），这里不再覆盖 error

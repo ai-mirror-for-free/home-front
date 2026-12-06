@@ -94,8 +94,8 @@ router.beforeEach((to, from, next) => {
     // 检查普通用户认证
     const token = localStorage.getItem('token')
     if (!token || token === undefined) {
-      // 如果没有 token 或 token 不存在，重定向到登录页
-      next('/login')
+      // 没有 token：跳登录页，并带上原目标路径，登录成功后回跳（见 Login.vue handleLogin）
+      next({ path: '/login', query: { redirect: to.fullPath } })
     } else {
       // 如果有 token，继续
       next()

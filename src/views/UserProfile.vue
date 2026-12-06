@@ -191,7 +191,7 @@
           :class="{ 'is-disabled': feedbackLoaded && !feedbackEntry.enabled }"
         >
           <div class="card-header">
-            <h2 class="card-title">反馈与工单</h2>
+            <h2 class="card-title">遇到问题</h2>
           </div>
           <div class="card-body">
             <!-- 骨架：沿用真实元素的字号与行高，只把文字换成灰条 → 高度与真实内容一致 -->
@@ -227,7 +227,7 @@
                 <template v-if="feedbackLoaded && feedbackEntry.enabled && feedbackEntry.unread">
                   查看回复 ({{ feedbackEntry.unread }})
                 </template>
-                <template v-else>意见反馈</template>
+                <template v-else>去提问</template>
               </button>
             </div>
           </div>

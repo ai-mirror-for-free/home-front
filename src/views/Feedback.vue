@@ -2,9 +2,9 @@
   <main class="feedback-page">
     <div class="container">
       <header class="page-head">
-        <h1 class="page-title">意见反馈</h1>
+        <h1 class="page-title">遇到问题</h1>
         <p class="page-sub">
-          遇到问题、有建议，都可以在这里告诉我们，我们会逐条处理并回复。
+          报错、用不了、有建议，都可以在这里告诉我们，我们会逐条处理并回复。
         </p>
       </header>
 
