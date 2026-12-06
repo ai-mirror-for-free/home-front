@@ -13,7 +13,10 @@ export default defineConfig({
     }
   },
   server: {
-    port: 5173,
+    // 本地测试固定端口（D-072）：claude_web 已占用 5173，门户站不能再撞过去。
+    // 仅 dev server 生效，npm run build 产物不读这里，不影响线上。
+    port: 5180,
+    host: true, // 0.0.0.0：宿主机 Chrome 走 http://192.168.28.13:5180/
     proxy: {
       // OpenWebUI 服务器，保持路径不变
       '/api/v1': {
