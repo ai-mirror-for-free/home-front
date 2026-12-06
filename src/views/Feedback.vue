@@ -10,13 +10,6 @@
 
       <div v-if="loadingEntry" class="state-box">加载中…</div>
 
-      <div v-else-if="!entry.enabled" class="state-box locked">
-        <div class="locked-icon">🔒</div>
-        <h3>反馈功能维护中</h3>
-        <p>反馈功能暂时关闭，恢复后即可正常提交。</p>
-        <button class="btn btn-outline" @click="goHome">返回首页</button>
-      </div>
-
       <div v-else class="feedback-grid">
         <!-- 左：提交反馈 -->
         <section class="card compose-card">
@@ -302,7 +295,6 @@
 
 <script setup>
 import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import {
   CATEGORY_OPTIONS,
   STATUS_META,
@@ -317,7 +309,6 @@ import {
 import { useUserStore } from '@/stores/user'
 import { createPoller } from '@/utils/poller'
 
-const router = useRouter()
 const userStore = useUserStore()
 
 const categories = CATEGORY_OPTIONS
@@ -326,7 +317,7 @@ const MAX_FILES = 6
 const MAX_FILE_MB = 10
 const MAX_TOTAL_MB = 30
 
-const entry = reactive({ enabled: false, unread: 0, email: '' })
+const entry = reactive({ unread: 0, email: '' })
 const loadingEntry = ref(true)
 
 const form = reactive({ category: 'cannot_use', subject: '', content: '', contactEmail: '', activationCode: '' })
@@ -380,10 +371,6 @@ function shortTime(iso) {
 
 function statusClass(status) {
   return STATUS_META[status]?.className || 'status-open'
-}
-
-function goHome() {
-  router.push('/')
 }
 
 const ALLOWED_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf', 'txt', 'log', 'json', 'md', 'csv', 'zip']
@@ -492,14 +479,12 @@ function handleReplyPaste(e) {
 async function loadEntry() {
   try {
     const data = await getTicketEntry()
-    entry.enabled = !!data?.enabled
     entry.unread = data?.unread || 0
     entry.email = data?.email || ''
     // 联系邮箱默认预填当前账号邮箱（用户可改），不覆盖用户已填的内容
     if (entry.email && !form.contactEmail) form.contactEmail = entry.email
   } catch (e) {
     // 未登录 / 登录过期：路由守卫已拦，这里只做兜底
-    entry.enabled = false
     formError.value = e.message
   } finally {
     loadingEntry.value = false
@@ -516,7 +501,6 @@ async function loadList(reset = true) {
     // 列表响应顺带带未读数与轮询参数（省掉单独的 entry 请求）
     if (typeof data.unread === 'number') entry.unread = data.unread
     else loadEntry() // 后端尚未升级时的兜底（旧版 list 不带 unread）
-    if (data.enabled === false) entry.enabled = false
     applyPollSettings(data.poll_seconds)
   } catch (e) {
     formError.value = e.message
@@ -664,10 +648,9 @@ async function closeActive() {
 
 onMounted(async () => {
   await loadEntry()
-  if (entry.enabled) {
-    await loadList(true)
-    startPolling()
-  }
+  // D-073：不再有 tickets.enabled 门禁，登录即可用（未登录由路由守卫挡在页外）
+  await loadList(true)
+  startPolling()
 })
 
 onUnmounted(() => {
@@ -823,22 +806,6 @@ function stopPolling() {
   padding: 24px;
   border: none;
   background: transparent;
-}
-
-.state-box.locked h3 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  margin: 12px 0 8px;
-  color: var(--text-primary);
-}
-
-.state-box.locked p {
-  color: var(--text-muted);
-  margin-bottom: 24px;
-}
-
-.locked-icon {
-  font-size: 2rem;
 }
 
 .feedback-grid {

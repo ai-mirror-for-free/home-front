@@ -186,10 +186,7 @@
         <div class="card-column">
 
         <!-- 反馈与工单卡片：始终占位（加载中显示骨架），避免刷新时卡片「后弹出」引起整页跳动 -->
-        <div
-          class="card feedback-card"
-          :class="{ 'is-disabled': feedbackLoaded && !feedbackEntry.enabled }"
-        >
+        <div class="card feedback-card">
           <div class="card-header">
             <h2 class="card-title">遇到问题</h2>
           </div>
@@ -207,24 +204,21 @@
               <div class="feedback-intro-icon">💬</div>
               <div class="feedback-intro-main">
                 <div class="feedback-intro-title">
-                  {{ feedbackEntry.enabled ? '遇到问题？直接提工单' : '功能维护中，敬请期待' }}
+                  遇到问题？直接提工单
                 </div>
-                <p v-if="feedbackEntry.enabled" class="feedback-intro-desc">
+                <p class="feedback-intro-desc">
                   建议带上截图和报错文字，定位会快很多。图片与附件自工单关闭起保留 30 天，
                   超期后只保留文字内容。
-                </p>
-                <p v-else class="feedback-intro-desc">
-                  反馈工单暂时关闭，恢复后可直接在这里提交。
                 </p>
               </div>
             </div>
             <div class="feedback-actions">
               <button
                 class="btn btn-outline"
-                :disabled="!feedbackLoaded || !feedbackEntry.enabled"
+                :disabled="!feedbackLoaded"
                 @click="goFeedback"
               >
-                <template v-if="feedbackLoaded && feedbackEntry.enabled && feedbackEntry.unread">
+                <template v-if="feedbackLoaded && feedbackEntry.unread">
                   查看回复 ({{ feedbackEntry.unread }})
                 </template>
                 <template v-else>去提问</template>
@@ -424,18 +418,17 @@ onMounted(() => {
   }
 })
 
-// 反馈入口（全量开放；仅总开关关闭时展示置灰版「维护中」）
+// 反馈入口（D-073：不再有 tickets.enabled 门禁，入口只看登录态）
 // 卡片始终渲染：loaded 为 false 时显示骨架，避免「先没有卡片、后弹出」造成整页跳动
-const feedbackEntry = reactive({ enabled: false, unread: 0 })
+const feedbackEntry = reactive({ unread: 0 })
 const feedbackLoaded = ref(false)
 
 async function fetchFeedbackEntry() {
   try {
     const data = await getTicketEntry()
-    feedbackEntry.enabled = !!data?.enabled
     feedbackEntry.unread = data?.unread || 0
   } catch (e) {
-    feedbackEntry.enabled = false
+    feedbackEntry.unread = 0
   } finally {
     feedbackLoaded.value = true
   }
@@ -1315,16 +1308,5 @@ function goToInvite() {
   opacity: 0.6;
   cursor: not-allowed;
   box-shadow: none;
-}
-
-/* 总开关关闭：整卡置灰 + 文案「功能维护中，敬请期待」 */
-.feedback-card.is-disabled .feedback-intro-icon,
-.feedback-card.is-disabled .feedback-intro-title,
-.feedback-card.is-disabled .feedback-intro-desc {
-  opacity: 0.55;
-}
-
-.feedback-card.is-disabled .feedback-intro-title {
-  color: var(--text-muted);
 }
 </style>

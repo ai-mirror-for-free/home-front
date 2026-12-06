@@ -65,7 +65,7 @@ const copied = ref(false)
 const router = useRouter()
 const userStore = useUserStore()
 
-// 反馈入口：未登录 / 总开关关闭都静默隐藏
+// 反馈入口：只看登录态（D-073：tickets.enabled 已删除，未登录静默隐藏）
 const showFeedback = ref(false)
 const ticketUnread = ref(0)
 
@@ -76,7 +76,7 @@ async function loadFeedbackEntry() {
   }
   try {
     const data = await getTicketEntry()
-    showFeedback.value = !!data?.enabled
+    showFeedback.value = true
     ticketUnread.value = data?.unread || 0
   } catch (e) {
     showFeedback.value = false
