@@ -1,7 +1,7 @@
 <template>
   <div id="app">
-    <!-- 公告卡片 -->
-    <NoticeCard />
+    <!-- 公告：大字报 + 全部公告（一个组件三个视图，D-087） -->
+    <AnnouncementModal />
     <!-- 非管理员页面显示顶部导航栏 -->
     <template v-if="!isAdminRoute">
       <AppNav />
@@ -23,7 +23,7 @@ import { decodeExp, isTokenExpiringSoon, refreshTokenSilently, setupTokenAutoRef
 import AppNav from './components/AppNav.vue'
 import AppFooter from './components/AppFooter.vue'
 import FloatingIcons from './components/FloatingIcons.vue'
-import NoticeCard from './components/NoticeCard.vue'
+import AnnouncementModal from './components/AnnouncementModal.vue'
 import RuntimeGuard from './components/RuntimeGuard.vue'
 
 const route = useRoute()

@@ -15,6 +15,8 @@
         <li><RouterLink to="/profile" class="nav-link">个人中心</RouterLink></li>
         <!-- 遇到问题：与个人中心同级；未登录也显示，点击由路由守卫踢到 /login 并回跳 -->
         <li><RouterLink to="/feedback" class="nav-link">遇到问题</RouterLink></li>
+        <!-- 公告：打开全部公告列表（大字报已在进站时弹过，不重复打扰；D-087） -->
+        <li><button type="button" class="nav-link nav-link-btn" @click="openAnnouncements">公告</button></li>
       </ul>
 
       <!-- Actions -->
@@ -78,6 +80,7 @@
       <RouterLink to="/billing-rules" class="mobile-link" @click="mobileOpen=false">计费规则</RouterLink>
       <RouterLink to="/profile" class="mobile-link" @click="mobileOpen=false">个人中心</RouterLink>
       <RouterLink to="/feedback" class="mobile-link" @click="mobileOpen=false">遇到问题</RouterLink>
+      <button type="button" class="mobile-link mobile-link-btn" @click="openAnnouncementsFromMenu">公告</button>
 
       <template v-if="userStore.state.isLoggedIn">
         <RouterLink to="/invite" class="mobile-link" @click="mobileOpen=false">我的邀请</RouterLink>
@@ -98,12 +101,23 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { useAnnouncements } from '@/composables/useAnnouncements'
 
 const isScrolled = ref(false)
 const mobileOpen = ref(false)
 const showDropdown = ref(false)
 const router = useRouter()
 const userStore = useUserStore()
+const { openList: openAnnouncementList } = useAnnouncements()
+
+function openAnnouncements() {
+  openAnnouncementList()
+}
+
+function openAnnouncementsFromMenu() {
+  openAnnouncementList()
+  mobileOpen.value = false
+}
 
 const isAdmin = computed(() => {
   return userStore.state.isAdmin || localStorage.getItem('adminToken') !== null
@@ -220,6 +234,21 @@ function handleScroll() {
 }
 .nav-link.router-link-active {
   color: var(--color-text-primary);
+}
+/* 公告入口是 button（打开弹窗，不是路由跳转），外观与 nav-link 对齐 */
+.nav-link-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mobile-link-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
 }
 
 .user-dropdown {
