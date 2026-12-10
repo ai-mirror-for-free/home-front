@@ -1,5 +1,13 @@
 <template>
   <div class="plan-card">
+    <!--
+      购买入口放卡片最顶部、只留一个：原来「前往查看套餐价格」「点击购买」用的是同一个
+      fakaUrl（siteLinks 没配发卡站时会回退成淘宝链接），三个按钮点下去是同一个页面。
+    -->
+    <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="plan-btn btn btn-primary">
+      {{ plan.buyLabel || '立即购买' }}
+    </a>
+
     <div class="plan-header">
       <div class="plan-icon" :style="{ background: plan.iconBg }">
         <img v-if="plan.iconSrc" :src="plan.iconSrc" :alt="plan.subtitle" />
@@ -9,24 +17,6 @@
         <h3 class="plan-title">{{ plan.subtitle }}</h3>
       </div>
     </div>
-
-    <!--
-      原来的三个按钮里「前往查看套餐价格」和「点击购买」都是同一个 fakaUrl，纯重复，已删。
-      剩下的淘宝按钮也只在**和发卡站不是同一个地址**时才显示 ——
-      siteLinks 在没配发卡站时会把 fakaUrl 回退成淘宝链接，那时两个按钮一模一样。
-    -->
-    <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="plan-btn btn btn-primary">
-      立即购买
-    </a>
-    <a
-      v-if="plan.taobaoUrl && plan.taobaoUrl !== fakaUrl"
-      :href="plan.taobaoUrl"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="plan-btn btn btn-outline"
-    >
-      前往淘宝查看价格
-    </a>
 
     <div class="plan-divider"></div>
 
@@ -74,7 +64,7 @@ defineProps({
   box-shadow: 0 12px 32px rgba(139,115,85,0.15);
 }
 
-.plan-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.plan-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .plan-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; background: var(--color-bg-accent); flex-shrink: 0; }
 /* 品牌图标（Anthropic / OpenRouter 官方 mark）：单色深灰，尺寸略小于图标框以留白 */
 .plan-icon img { width: 34px; height: 34px; display: block; object-fit: contain; }
@@ -92,17 +82,13 @@ defineProps({
 .plan-btn {
   width: 100%;
   justify-content: center;
-  margin-top: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 24px;
   text-decoration: none;
   padding: 16px;
   font-size: 1rem;
   display: inline-flex;
   align-items: center;
 }
-
-/* 两个购买入口堆叠（立即购买 / 前往淘宝查看价格），最后一个与下方分隔线留出主间距 */
-.plan-btn:last-of-type { margin-bottom: 28px; }
 
 .plan-divider { height: 1px; background: var(--color-border-light); margin-bottom: 24px; }
 .plan-features { list-style: none; display: flex; flex-direction: column; gap: 14px; padding: 0; margin: 0; }
