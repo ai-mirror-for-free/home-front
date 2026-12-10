@@ -25,6 +25,14 @@ export default defineConfig({
         secure: false,
         rewrite: (path) => path
       },
+      // 模型广场定价：线上由 nginx `location /api/pricing → :25142`（new-api）直出，
+      // 本地没有这段 nginx，必须自己代理，否则 /models 空列表。
+      // 必须排在通用 '/api' 之前：vite 按声明顺序匹配，长前缀要放前面。
+      '/api/pricing': {
+        target: 'http://127.0.0.1:25142',
+        changeOrigin: true,
+        secure: false
+      },
       // LobeAI API - 用户注册和验证接口
       '/api': {
         target: 'http://localhost:25141',
