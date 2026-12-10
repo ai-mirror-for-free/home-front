@@ -114,6 +114,8 @@ export function normalizeQuotaInfo(quotaResp) {
     email: quotaResp?.email || '',
     currency: quotaResp?.currency || 'CNY',
     plans: Array.isArray(quotaResp?.plans) ? quotaResp.plans : [],
+    // D-097：该用户买过哪几条产品线（以已使用的激活码为准），个人中心据此决定按钮可用性
+    activated: quotaResp?.activated || { claude: false, api: false },
     remain_quota: plan ? (plan.unlimited ? -1 : (plan.balance || 0)) : 0,
     model_limits: '',
     used_quota: 0,

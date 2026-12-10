@@ -18,14 +18,48 @@
             <h2 class="card-title">当前套餐</h2>
           </div>
           <div class="card-body">
-            <div class="subscription-badge">
-              <span class="tag tag-cyan">Claude · 预付费按量</span>
+            <!-- 两条产品线切换（D-097）：Claude 网页镜像 / API 接口，各自独立售卖 -->
+            <div class="plan-switch" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                class="plan-switch-item"
+                :class="{ active: activePlan === 'claude' }"
+                :aria-selected="activePlan === 'claude'"
+                @click="activePlan = 'claude'"
+              >
+                <span class="plan-switch-name">Claude · 预付费按量</span>
+                <span v-if="!activated.claude" class="plan-switch-hint">未开通</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="plan-switch-item"
+                :class="{ active: activePlan === 'api' }"
+                :aria-selected="activePlan === 'api'"
+                @click="activePlan = 'api'"
+              >
+                <span class="plan-switch-name">API · 预付费按量</span>
+                <span v-if="!activated.api" class="plan-switch-hint">未开通</span>
+              </button>
             </div>
 
             <div class="subscription-details">
               <div class="detail-item">
                 <span class="detail-label">计费方式</span>
-                <span class="detail-value">按 Token 使用量计费 (CNY)</span>
+                <span class="detail-value">
+                  {{ activePlan === 'claude'
+                    ? '按 Token 使用量计费 (CNY)'
+                    : '按模型倍率计费，额度充入 API 钱包 (CNY)' }}
+                </span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">使用方式</span>
+                <span class="detail-value">
+                  {{ activePlan === 'claude'
+                    ? '登录本站直接对话'
+                    : '用 API 密钥接入客户端 / 代码' }}
+                </span>
               </div>
             </div>
             
@@ -46,11 +80,23 @@
               >
                 点击购买
               </a>
-              <button @click="goToClaudeMirror" class="btn btn-primary">
-                开始聊天
+              <button
+                v-if="activePlan === 'claude'"
+                @click="goToClaudeMirror"
+                class="btn btn-primary"
+                :disabled="!activated.claude"
+                :title="activated.claude ? '' : '尚未开通 Claude 套餐，请先购买或兑换激活码'"
+              >
+                {{ activated.claude ? '开始聊天' : '未开通 · 先兑换' }}
               </button>
-              <button @click="goToApiConsole" class="btn btn-outline">
-                管理 API 密钥
+              <button
+                v-else
+                @click="goToApiConsole"
+                class="btn btn-primary"
+                :disabled="!activated.api"
+                :title="activated.api ? '' : '尚未开通 API 套餐，请先购买或兑换激活码'"
+              >
+                {{ activated.api ? 'API 管理' : '未开通 · 先兑换' }}
               </button>
             </div>
             
@@ -163,7 +209,7 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref, onMounted } from 'vue'
+import { computed, reactive, ref, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { updateUserQuota, normalizeQuotaInfo } from '@/api/register'
@@ -203,6 +249,26 @@ const userInfo = computed(() => userStore.state.userInfo)
 const subscriptionInfo = computed(() => userStore.state.subscriptionInfo)
 const quotaInfo = computed(() => userStore.state.quotaInfo)
 
+/**
+ * 当前选中的产品线（D-097）：'claude' 走网页镜像，'api' 走 API 控制台。
+ *
+ * 默认选中规则：只开通了 API 的用户进来直接落在 API 页签，避免他先看到
+ * 一个「未开通 · 先兑换」的黑按钮还以为自己买错了。
+ */
+const activePlan = ref('claude')
+const activated = computed(() => {
+  const a = quotaInfo.value && quotaInfo.value.activated
+  return { claude: !!(a && a.claude), api: !!(a && a.api) }
+})
+watch(
+  activated,
+  (a) => {
+    if (!a.claude && a.api) activePlan.value = 'api'
+    else if (!a.api && a.claude) activePlan.value = 'claude'
+  },
+  { immediate: true },
+)
+
 // 判断是否为管理员角色
 const isAdmin = computed(() => {
   return userInfo.value.role === 'admin'
@@ -236,6 +302,10 @@ const toggleSupportDropdown = () => {
 
 const goToClaudeMirror = () => {
   const token = userStore.getToken();
+  if (!activated.value.claude) {
+    alert('尚未开通 Claude 套餐，请先在淘宝购买或使用激活码兑换');
+    return;
+  }
   if (token) {
     const currentHostname = window.location.hostname;
     const parts = currentHostname.split('.');
@@ -265,6 +335,10 @@ const goToClaudeMirror = () => {
  */
 const goToApiConsole = () => {
   const token = userStore.getToken();
+  if (!activated.value.api) {
+    alert('尚未开通 API 套餐，请先在淘宝购买或使用激活码兑换');
+    return;
+  }
   if (!token) {
     alert('请先登录');
     return;
@@ -486,6 +560,50 @@ onMounted(() => {
 /* 套餐信息卡片样式 */
 .subscription-card {
   grid-column: span 1;
+}
+
+/* 两条产品线切换（D-097）：未开通的页签可点（了解产品），但主按钮禁用 */
+.plan-switch {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.plan-switch-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.plan-switch-item:hover {
+  border-color: var(--color-accent-warm);
+}
+
+.plan-switch-item.active {
+  border-color: var(--color-accent);
+  background: #FBF8F4;
+  box-shadow: 0 1px 2px rgba(139, 115, 85, 0.08);
+}
+
+.plan-switch-name {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.plan-switch-hint {
+  font-size: 11px;
+  color: var(--color-text-muted);
 }
 
 .subscription-badge {
