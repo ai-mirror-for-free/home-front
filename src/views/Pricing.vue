@@ -9,6 +9,9 @@
         <p class="page-desc">Claude 镜像套餐与 API 套餐都在这里，按 Token 使用量计费，具体价格请前往淘宝店铺查看。</p>
       </div>
 
+      <!-- 购买入口：独立组件放页面级（两个套餐共用同一批购买链接，不必每卡一份） -->
+      <PurchaseActions />
+
       <div class="plan-grid">
         <ApiPlanCard :plan="mirrorPlan" :faka-url="fakaUrl">
           <template #footer>
@@ -81,6 +84,7 @@ import {
   DEFAULT_TAOBAO_URL as defaultTaobaoUrlConstant
 } from '@/api/siteLinks'
 import ApiPlanCard from '@/components/ApiPlanCard.vue'
+import PurchaseActions from '../components/PurchaseActions.vue'
 
 // 「前往查看套餐价格」跳转的发卡网址（后台配置管理 → 发卡网址）
 // 未配置时 getPurchaseLinks 已回退到淘宝链接，这里初值也先给淘宝链接避免空 href
