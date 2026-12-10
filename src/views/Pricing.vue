@@ -17,7 +17,7 @@
         </ApiPlanCard>
         <ApiPlanCard :plan="apiPlan" :faka-url="fakaUrl">
           <template #footer>
-            <RouterLink to="/plans-api" class="plan-detail-link">API 套餐详情 / 在线体验 →</RouterLink>
+            <RouterLink to="/profile" class="plan-detail-link">进入个人中心兑换 →</RouterLink>
           </template>
         </ApiPlanCard>
       </div>

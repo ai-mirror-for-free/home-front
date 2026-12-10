@@ -80,7 +80,7 @@
               <li>高并发 · 批量脚本调用 · 自定义后端接入</li>
               <li>按官方原价计费，可前往各厂商官网查询</li>
             </ul>
-            <RouterLink to="/plans-api" class="plan-preview-link">了解 API 套餐 →</RouterLink>
+            <RouterLink to="/profile" class="plan-preview-link">进入个人中心兑换 →</RouterLink>
           </div>
         </div>
 

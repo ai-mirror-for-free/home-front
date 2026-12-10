@@ -11,7 +11,6 @@
           <ul>
             <li><RouterLink to="/models">模型广场</RouterLink></li>
             <li><RouterLink to="/pricing">定价方案</RouterLink></li>
-            <li><RouterLink to="/plans-api">API 套餐</RouterLink></li>
             <li><RouterLink to="/billing-rules">计费规则</RouterLink></li>
           </ul>
         </div>

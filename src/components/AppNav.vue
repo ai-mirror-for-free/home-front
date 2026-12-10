@@ -10,7 +10,6 @@
       <ul class="nav-links">
         <li><RouterLink to="/models" class="nav-link">模型广场</RouterLink></li>
         <li><RouterLink to="/pricing" class="nav-link">定价方案</RouterLink></li>
-        <li><RouterLink to="/plans-api" class="nav-link">API 套餐</RouterLink></li>
         <li><RouterLink to="/billing-rules" class="nav-link">计费规则</RouterLink></li>
         <li><RouterLink to="/profile" class="nav-link">个人中心</RouterLink></li>
         <!-- 公告：打开全部公告列表（大字报已在进站时弹过，不重复打扰；D-087）
@@ -72,7 +71,6 @@
     <div class="mobile-menu" :class="{ open: mobileOpen }">
       <RouterLink to="/models" class="mobile-link" @click="mobileOpen=false">模型广场</RouterLink>
       <RouterLink to="/pricing" class="mobile-link" @click="mobileOpen=false">定价方案</RouterLink>
-      <RouterLink to="/plans-api" class="mobile-link" @click="mobileOpen=false">API 套餐</RouterLink>
       <RouterLink to="/billing-rules" class="mobile-link" @click="mobileOpen=false">计费规则</RouterLink>
       <RouterLink to="/profile" class="mobile-link" @click="mobileOpen=false">个人中心</RouterLink>
       <a href="#" role="button" class="mobile-link mobile-link-btn"
