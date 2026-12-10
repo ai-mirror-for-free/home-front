@@ -15,8 +15,12 @@
         <li><RouterLink to="/profile" class="nav-link">个人中心</RouterLink></li>
         <!-- 遇到问题：与个人中心同级；未登录也显示，点击由路由守卫踢到 /login 并回跳 -->
         <li><RouterLink to="/feedback" class="nav-link">遇到问题</RouterLink></li>
-        <!-- 公告：打开全部公告列表（大字报已在进站时弹过，不重复打扰；D-087） -->
-        <li><button type="button" class="nav-link nav-link-btn" @click="openAnnouncements">公告</button></li>
+        <!-- 公告：打开全部公告列表（大字报已在进站时弹过，不重复打扰；D-087）
+             用 <a> + click.prevent 而不是 <button>：button 的 UA 样式 line-height:normal 会让文字
+             比其它导航项下沉 1.6px（hover 下划线也偏低），改 a 后与 .nav-link 完全同构 -->
+        <li><a href="#" role="button" class="nav-link nav-link-btn"
+               @click.prevent="openAnnouncements"
+               @keydown.space.prevent="openAnnouncements">公告</a></li>
       </ul>
 
       <!-- Actions -->
@@ -80,7 +84,9 @@
       <RouterLink to="/billing-rules" class="mobile-link" @click="mobileOpen=false">计费规则</RouterLink>
       <RouterLink to="/profile" class="mobile-link" @click="mobileOpen=false">个人中心</RouterLink>
       <RouterLink to="/feedback" class="mobile-link" @click="mobileOpen=false">遇到问题</RouterLink>
-      <button type="button" class="mobile-link mobile-link-btn" @click="openAnnouncementsFromMenu">公告</button>
+      <a href="#" role="button" class="mobile-link mobile-link-btn"
+         @click.prevent="openAnnouncementsFromMenu"
+         @keydown.space.prevent="openAnnouncementsFromMenu">公告</a>
 
       <template v-if="userStore.state.isLoggedIn">
         <RouterLink to="/invite" class="mobile-link" @click="mobileOpen=false">我的邀请</RouterLink>
@@ -235,20 +241,10 @@ function handleScroll() {
 .nav-link.router-link-active {
   color: var(--color-text-primary);
 }
-/* 公告入口是 button（打开弹窗，不是路由跳转），外观与 nav-link 对齐 */
-.nav-link-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-}
+/* 公告入口是「打开弹窗」动作（不是路由跳转），用 <a>+click.prevent 保持与其它导航项同构 */
+.nav-link-btn,
 .mobile-link-btn {
-  background: transparent;
-  border: none;
   cursor: pointer;
-  font-family: inherit;
-  text-align: left;
-  width: 100%;
 }
 
 .user-dropdown {
