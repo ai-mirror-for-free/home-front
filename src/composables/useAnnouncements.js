@@ -90,6 +90,8 @@ async function maybeOpenFromUrl() {
   const item = state.items.find((i) => i.hash === hash)
   if (item) {
     openDetail(item)
+    // openDetail 只切视图（设计给"列表里点条目"用，那时弹窗已开），深链必须自己打开弹窗
+    state.open = true
     return true
   }
   if (state.items.length) {
