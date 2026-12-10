@@ -9,7 +9,6 @@ import Pricing from '../views/Pricing.vue'
 import ApiPlans from '../views/ApiPlans.vue'
 import BillingRules from '../views/BillingRules.vue'
 import Invite from '../views/Invite.vue'
-import Feedback from '../views/Feedback.vue'
 
 const routes = [
   {
@@ -73,12 +72,6 @@ const routes = [
     path: '/invite',
     name: 'Invite',
     component: Invite,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: '/feedback',
-    name: 'Feedback',
-    component: Feedback,
     meta: { requiresAuth: true }
   }
 ]

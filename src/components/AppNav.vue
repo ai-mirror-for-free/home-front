@@ -13,8 +13,6 @@
         <li><RouterLink to="/plans-api" class="nav-link">API 套餐</RouterLink></li>
         <li><RouterLink to="/billing-rules" class="nav-link">计费规则</RouterLink></li>
         <li><RouterLink to="/profile" class="nav-link">个人中心</RouterLink></li>
-        <!-- 遇到问题：与个人中心同级；未登录也显示，点击由路由守卫踢到 /login 并回跳 -->
-        <li><RouterLink to="/feedback" class="nav-link">遇到问题</RouterLink></li>
         <!-- 公告：打开全部公告列表（大字报已在进站时弹过，不重复打扰；D-087）
              用 <a> + click.prevent 而不是 <button>：button 的 UA 样式 line-height:normal 会让文字
              比其它导航项下沉 1.6px（hover 下划线也偏低），改 a 后与 .nav-link 完全同构 -->
@@ -53,9 +51,6 @@
                 <RouterLink to="/invite" class="dropdown-item" @click="closeDropdown">
                   <i class="icon-invite"></i> 我的邀请
                 </RouterLink>
-                <RouterLink to="/feedback" class="dropdown-item" @click="closeDropdown">
-                  <i class="icon-feedback"></i> 我要反馈
-                </RouterLink>
                 <button class="dropdown-item" @click="handleLogout" @click.stop="closeDropdown">
                   <i class="icon-logout"></i> 退出登录
                 </button>
@@ -83,7 +78,6 @@
       <RouterLink to="/plans-api" class="mobile-link" @click="mobileOpen=false">API 套餐</RouterLink>
       <RouterLink to="/billing-rules" class="mobile-link" @click="mobileOpen=false">计费规则</RouterLink>
       <RouterLink to="/profile" class="mobile-link" @click="mobileOpen=false">个人中心</RouterLink>
-      <RouterLink to="/feedback" class="mobile-link" @click="mobileOpen=false">遇到问题</RouterLink>
       <a href="#" role="button" class="mobile-link mobile-link-btn"
          @click.prevent="openAnnouncementsFromMenu"
          @keydown.space.prevent="openAnnouncementsFromMenu">公告</a>
@@ -365,7 +359,6 @@ function handleScroll() {
 .icon-user::before { content: "👤"; margin-right: 10px; font-size: 14px; }
 .icon-invite::before { content: "🎁"; margin-right: 10px; font-size: 14px; }
 .icon-logout::before { content: "↩"; margin-right: 10px; font-size: 14px; }
-.icon-feedback::before { content: "💬"; margin-right: 10px; font-size: 14px; }
 
 .nav-actions {
   display: flex;

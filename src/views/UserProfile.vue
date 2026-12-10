@@ -182,53 +182,6 @@
           </div>
         </div>
 
-        <!-- 第三列：反馈与工单 -->
-        <div class="card-column">
-
-        <!-- 反馈与工单卡片：始终占位（加载中显示骨架），避免刷新时卡片「后弹出」引起整页跳动 -->
-        <div class="card feedback-card">
-          <div class="card-header">
-            <h2 class="card-title">遇到问题</h2>
-          </div>
-          <div class="card-body">
-            <!-- 骨架：沿用真实元素的字号与行高，只把文字换成灰条 → 高度与真实内容一致 -->
-            <div v-if="!feedbackLoaded" class="feedback-intro" aria-hidden="true">
-              <div class="feedback-intro-icon">💬</div>
-              <div class="feedback-intro-main">
-                <div class="feedback-intro-title"><span class="skeleton-line w-45"></span></div>
-                <p class="feedback-intro-desc"><span class="skeleton-line w-90"></span></p>
-              </div>
-            </div>
-
-            <div v-else class="feedback-intro">
-              <div class="feedback-intro-icon">💬</div>
-              <div class="feedback-intro-main">
-                <div class="feedback-intro-title">
-                  遇到问题？直接提工单
-                </div>
-                <p class="feedback-intro-desc">
-                  建议带上截图和报错文字，定位会快很多。图片与附件自工单关闭起保留 30 天，
-                  超期后只保留文字内容。
-                </p>
-              </div>
-            </div>
-            <div class="feedback-actions">
-              <button
-                class="btn btn-outline"
-                :disabled="!feedbackLoaded"
-                @click="goFeedback"
-              >
-                <template v-if="feedbackLoaded && feedbackEntry.unread">
-                  查看回复 ({{ feedbackEntry.unread }})
-                </template>
-                <template v-else>去提问</template>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        </div>
-
       </div>
     </div>
   </div>
@@ -241,7 +194,6 @@ import { useUserStore } from '@/stores/user'
 import { updateUserQuota, normalizeQuotaInfo } from '@/api/register'
 import { getInviteInfo } from '@/api/invite'
 import { getPurchaseLinks, DEFAULT_TAOBAO_URL } from '@/api/siteLinks'
-import { getTicketEntry } from '@/api/tickets'
 import { redeemCode } from '@/api/admin' // 假设redeemCode函数在admin.js中
 
 const userStore = useUserStore()
@@ -414,29 +366,8 @@ onMounted(() => {
   if (userStore.state.isLoggedIn) {
     fetchUserQuota()
     fetchInviteSummary()
-    fetchFeedbackEntry()
   }
 })
-
-// 反馈入口（D-073：不再有 tickets.enabled 门禁，入口只看登录态）
-// 卡片始终渲染：loaded 为 false 时显示骨架，避免「先没有卡片、后弹出」造成整页跳动
-const feedbackEntry = reactive({ unread: 0 })
-const feedbackLoaded = ref(false)
-
-async function fetchFeedbackEntry() {
-  try {
-    const data = await getTicketEntry()
-    feedbackEntry.unread = data?.unread || 0
-  } catch (e) {
-    feedbackEntry.unread = 0
-  } finally {
-    feedbackLoaded.value = true
-  }
-}
-
-function goFeedback() {
-  router.push('/feedback')
-}
 
 // 拉取邀请返利汇总（用于个人中心卡片展示）
 async function fetchInviteSummary() {
@@ -533,13 +464,7 @@ function goToInvite() {
   margin: 0 auto;
 }
 
-/* 第三列：反馈与工单（API 套餐已提升为顶部导航「API 套餐」，不再绑定登录态展示） */
-.card-column {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-height: 100%;
-}
+/* 第三列：反馈与工单已下线（D-092），此列样式随之删除 */
 
 .card {
   padding: 32px;
@@ -1197,61 +1122,7 @@ function goToInvite() {
   height: 32px;
   border-radius: 50%;
 }
-/* 反馈与工单卡片 */
-.feedback-intro {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.feedback-intro-icon {
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-
-.feedback-intro-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.feedback-intro-desc {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  /* 固定 3 行高度：可用 3 行文案、维护中 2 行、骨架 1 行，卡片高度保持一致 */
-  min-height: 5.1em;
-}
-
-.feedback-intro-main {
-  flex: 1;
-  min-width: 0;
-}
-
-/* 骨架灰条（内联，不改变所在元素的字号/行高/最小高度 → 与真实内容等高） */
-.skeleton-line {
-  display: inline-block;
-  width: 100%;
-  height: 0.85em;
-  border-radius: 6px;
-  background: linear-gradient(
-    90deg,
-    var(--color-bg-secondary) 25%,
-    var(--color-bg-accent, #efece6) 37%,
-    var(--color-bg-secondary) 63%
-  );
-  background-size: 400% 100%;
-  animation: skeleton-shimmer 1.4s ease infinite;
-}
-
-.skeleton-line.w-45 {
-  width: 45%;
-}
-
-.skeleton-line.w-90 {
-  width: 90%;
-}
+/* 骨架灰条已随反馈卡片下线（D-092）：本页剩余卡片用 .plans-skeleton 的骨架 */
 
 .plans-skeleton {
   display: flex;
@@ -1291,22 +1162,4 @@ function goToInvite() {
   }
 }
 
-.feedback-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.feedback-actions .btn {
-  flex: 1;
-  justify-content: center;
-}
-
-.feedback-actions .btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  box-shadow: none;
-}
 </style>
