@@ -237,8 +237,10 @@ const purchaseLinks = reactive({
 async function fetchPurchaseLinks() {
   try {
     const links = await getPurchaseLinks()
-    purchaseLinks.taobaoUrl = links.taobaoUrl
-    purchaseLinks.fakaUrl = links.fakaUrl
+    // 未配置的链接保持兜底值（getPurchaseLinks 不再做 faka→taobao 回退，
+    // 这里若直接赋值空串会让按钮 href 变成当前页）
+    if (links.taobaoUrl) purchaseLinks.taobaoUrl = links.taobaoUrl
+    if (links.fakaUrl) purchaseLinks.fakaUrl = links.fakaUrl
   } catch (e) {
     console.warn('获取购买链接失败，使用默认链接:', e.message)
   }

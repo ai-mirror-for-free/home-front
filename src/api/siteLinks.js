@@ -62,7 +62,10 @@ export async function getSiteLink(key, fallback = '') {
 
 /**
  * 一次性取齐购买相关两个链接。
- * fakaUrl（发卡网址，即「点击购买」）未配置时回退到淘宝链接，保证「点击购买」始终可点。
+ *
+ * 2026-12：这两个是**互相独立**的后台配置（admin「配置管理 → 发卡网址 / 淘宝链接」），
+ * 不再做 `faka || taobao` 回退 —— 回退会让两个按钮指向同一个地址，看起来就是重复的。
+ * 哪个没配，对应按钮就不显示。
  */
 export async function getPurchaseLinks() {
   const [faka, taobao] = await Promise.all([
@@ -70,7 +73,7 @@ export async function getPurchaseLinks() {
     getSiteLink('tbUrl', DEFAULT_TAOBAO_URL)
   ])
   return {
-    fakaUrl: faka || taobao,
+    fakaUrl: faka,
     taobaoUrl: taobao
   }
 }

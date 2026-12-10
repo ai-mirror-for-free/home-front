@@ -80,8 +80,8 @@ const fakaUrl = ref(DEFAULT_TAOBAO_URL)
 onMounted(async () => {
   try {
     const links = await getPurchaseLinks()
-    taobaoUrl.value = links.taobaoUrl
-    fakaUrl.value = links.fakaUrl
+    if (links.taobaoUrl) taobaoUrl.value = links.taobaoUrl
+    if (links.fakaUrl) fakaUrl.value = links.fakaUrl
   } catch (e) {
     console.warn('获取购买链接失败，使用默认链接:', e.message)
   }

@@ -1,12 +1,31 @@
 <template>
   <div class="plan-card">
     <!--
-      购买入口放卡片最顶部、只留一个：原来「前往查看套餐价格」「点击购买」用的是同一个
-      fakaUrl（siteLinks 没配发卡站时会回退成淘宝链接），三个按钮点下去是同一个页面。
+      购买入口放卡片最顶部，两个按钮对应后台两个**独立**配置：
+        淘宝购买 → admin「配置管理 → 淘宝链接」(tbUrl)
+        立即购买 → admin「配置管理 → 发卡网址」(fakaUrl)
+      哪个没配就只显示另一个；都配了就是并排两个。
     -->
-    <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="plan-btn btn btn-primary">
-      {{ plan.buyLabel || '立即购买' }}
-    </a>
+    <div class="plan-actions">
+      <a
+        v-if="plan.taobaoUrl"
+        :href="plan.taobaoUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="plan-btn btn btn-outline"
+      >
+        淘宝购买
+      </a>
+      <a
+        v-if="fakaUrl"
+        :href="fakaUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="plan-btn btn btn-primary"
+      >
+        立即购买
+      </a>
+    </div>
 
     <div class="plan-header">
       <div class="plan-icon" :style="{ background: plan.iconBg }">
@@ -79,10 +98,16 @@ defineProps({
   letter-spacing: -0.01em;
 }
 
-.plan-btn {
-  width: 100%;
-  justify-content: center;
+/* 两个购买入口并排，等宽；只有一个时自然占满 */
+.plan-actions {
+  display: flex;
+  gap: 12px;
   margin-bottom: 24px;
+}
+
+.plan-btn {
+  flex: 1;
+  justify-content: center;
   text-decoration: none;
   padding: 16px;
   font-size: 1rem;
