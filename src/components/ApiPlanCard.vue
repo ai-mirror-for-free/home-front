@@ -10,14 +10,22 @@
       </div>
     </div>
 
+    <!--
+      原来的三个按钮里「前往查看套餐价格」和「点击购买」都是同一个 fakaUrl，纯重复，已删。
+      剩下的淘宝按钮也只在**和发卡站不是同一个地址**时才显示 ——
+      siteLinks 在没配发卡站时会把 fakaUrl 回退成淘宝链接，那时两个按钮一模一样。
+    -->
     <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="plan-btn btn btn-primary">
-      前往查看套餐价格
+      立即购买
     </a>
-    <a :href="plan.taobaoUrl" target="_blank" rel="noopener noreferrer" class="plan-btn btn btn-outline">
+    <a
+      v-if="plan.taobaoUrl && plan.taobaoUrl !== fakaUrl"
+      :href="plan.taobaoUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="plan-btn btn btn-outline"
+    >
       前往淘宝查看价格
-    </a>
-    <a :href="fakaUrl" target="_blank" rel="noopener noreferrer" class="plan-btn btn btn-outline">
-      点击购买
     </a>
 
     <div class="plan-divider"></div>
@@ -93,7 +101,7 @@ defineProps({
   align-items: center;
 }
 
-/* 三个购买按钮堆叠（前往查看套餐价格 / 前往淘宝查看价格 / 点击购买），最后一个与下方分隔线留出主间距 */
+/* 两个购买入口堆叠（立即购买 / 前往淘宝查看价格），最后一个与下方分隔线留出主间距 */
 .plan-btn:last-of-type { margin-bottom: 28px; }
 
 .plan-divider { height: 1px; background: var(--color-border-light); margin-bottom: 24px; }
