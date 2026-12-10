@@ -67,7 +67,7 @@ import { useAnnouncements } from '@/composables/useAnnouncements'
 
 marked.setOptions({ breaks: true, gfm: true })
 
-const { state, maybeAutoShow, openList, openDetail, backToList, close } = useAnnouncements()
+const { state, maybeAutoShow, maybeOpenFromUrl, openList, openDetail, backToList, close } = useAnnouncements()
 
 const isMobile = ref(false)
 const checkMobile = () => { isMobile.value = window.innerWidth <= 768 }
@@ -109,10 +109,12 @@ function fmt(value) {
   })
 }
 
-onMounted(() => {
+onMounted(async () => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
-  maybeAutoShow()
+  // 深链（来自 claude_web 公告条的「查看详情」）优先于大字报
+  const opened = await maybeOpenFromUrl()
+  if (!opened) maybeAutoShow()
 })
 
 onUnmounted(() => window.removeEventListener('resize', checkMobile))

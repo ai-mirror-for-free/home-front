@@ -54,8 +54,9 @@ function isAcked(hash) {
   return guestAcked(hash)
 }
 
-async function load() {
+async function load(force = false) {
   if (state.loading) return
+  if (state.loaded && !force) return
   state.loading = true
   try {
     const data = await getAnnouncements(FORCE_DEBUG)
@@ -69,6 +70,33 @@ async function load() {
   } finally {
     state.loading = false
   }
+}
+
+/**
+ * 深链：`/?notice=<hash>` 由 `claude_web` 公告条的「查看详情」打开。
+ * 命中该条 → 直接开详情；hash 对不上（公告被改过）→ 退化为打开列表。
+ * 深链打开**不算已读**（与列表点开一致，D-088 第 5 条）。
+ */
+async function maybeOpenFromUrl() {
+  let hash = ''
+  try {
+    hash = new URLSearchParams(window.location.search).get('notice') || ''
+  } catch (_) {
+    return false
+  }
+  if (!hash) return false
+  await load()
+  if (!state.enabled) return false
+  const item = state.items.find((i) => i.hash === hash)
+  if (item) {
+    openDetail(item)
+    return true
+  }
+  if (state.items.length) {
+    openList()
+    return true
+  }
+  return false
 }
 
 /** 首次进站：最新一条没关过 → 弹大字报（延迟 500ms，避让首屏渲染） */
@@ -132,6 +160,7 @@ export function useAnnouncements() {
     state,
     load,
     maybeAutoShow,
+    maybeOpenFromUrl,
     openLatest,
     openList,
     openDetail,
