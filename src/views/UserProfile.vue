@@ -49,6 +49,9 @@
               <button @click="goToClaudeMirror" class="btn btn-primary">
                 开始聊天
               </button>
+              <button @click="goToApiConsole" class="btn btn-outline">
+                管理 API 密钥
+              </button>
             </div>
             
             <!-- 兑换码兑换区域 -->
@@ -250,6 +253,28 @@ const goToClaudeMirror = () => {
   } else {
     alert('用户未登录或缺少访问令牌');
   }
+}
+
+/**
+ * 跳到 API 控制台并带上登录态（D-097）。
+ *
+ * 与「开始聊天」同一套约定：URL 带 `?token=`，控制台启动时吸收进 localStorage 并把
+ * 参数从地址栏抹掉（`api-console/src/lib/tokenUrl.ts`），用户不用再输一次密码。
+ *
+ * 本地测试（hostname 是 IP）显式指向 5184，避免按域名规则算出 `api.28.13` 这种废地址。
+ */
+const goToApiConsole = () => {
+  const token = userStore.getToken();
+  if (!token) {
+    alert('请先登录');
+    return;
+  }
+  const host = window.location.hostname;
+  const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(host);
+  const base = isIp
+    ? `${window.location.protocol}//${host}:5184`
+    : `https://api.${host.split('.').slice(-2).join('.')}`;
+  window.open(`${base}/keys?token=${encodeURIComponent(token)}`, '_blank');
 }
 
 // 获取用户额度信息
