@@ -241,7 +241,7 @@ async function handleLogin() {
 
     // 登录成功后整页跳转（而非 SPA 路由）：确保所有页面/组件重新初始化，
     // 不残留登录前的旧数据（未读数、列表缓存等）。
-    // 若有 redirect（路由守卫带上来的原目标，如 /invite），登录后回到该页；
+    // 若有 redirect（路由守卫带上来的原目标），登录后回到该页；
     // 只接受站内相对路径（'/' 开头且非 '//'），避免开放重定向。
     const rawRedirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
     const redirectTarget =

@@ -8,7 +8,6 @@ import Models from '../views/Models.vue'
 import Pricing from '../views/Pricing.vue'
 import ApiPlans from '../views/ApiPlans.vue'
 import BillingRules from '../views/BillingRules.vue'
-import Invite from '../views/Invite.vue'
 
 const routes = [
   {
@@ -67,12 +66,6 @@ const routes = [
     path: '/billing-rules',
     name: 'BillingRules',
     component: BillingRules
-  },
-  {
-    path: '/invite',
-    name: 'Invite',
-    component: Invite,
-    meta: { requiresAuth: true }
   }
 ]
 

@@ -123,12 +123,6 @@
               </div>
             </div>
 
-            <!-- Invite Code -->
-            <div class="form-group">
-              <label>邀请码（可选）</label>
-              <input v-model="form.invite" type="text" class="input-field" placeholder="输入邀请码" />
-            </div>
-
             <label class="checkbox-wrap">
               <input type="checkbox" v-model="agreed" required />
               <span class="checkmark"></span>
@@ -152,27 +146,18 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { sendVerificationCode, register as apiRegister } from '@/api/register'
 
 const router = useRouter()
-const route = useRoute()
 
-// 如果是来自邀请链接（/register?aff=XXXX），则自动填入邀请码
-onMounted(() => {
-  const affFromQuery = route.query.aff
-  if (affFromQuery && typeof affFromQuery === 'string' && !form.value.invite) {
-    form.value.invite = affFromQuery.trim()
-  }
-})
-// 表单数据
+// 表单数据（D-098：邀请码字段已下线）
 const form = ref({ 
   name: '', 
   phone: '', 
   password: '', 
-  verification_code: '',
-  invite: '' 
+  verification_code: ''
 })
 const emailUsername = ref('')
 const emailDomain = ref('qq.com')
@@ -297,8 +282,7 @@ async function handleRegister() {
       username: form.value.name.trim().toLowerCase().replace(/\s+/g, '_'),
       password: form.value.password,
       email: email,
-      verification_code: form.value.verification_code,
-      aff_code: form.value.invite?.trim() || undefined
+      verification_code: form.value.verification_code
     })
     
     // 注册成功，跳转到登录页并提示获取 API Token
@@ -319,7 +303,7 @@ async function handleRegister() {
 
 // 重置表单
 function resetForm() {
-  form.value = { name: '', phone: '', password: '', verification_code: '', invite: '' }
+  form.value = { name: '', phone: '', password: '', verification_code: '' }
   emailUsername.value = ''
   emailDomain.value = 'qq.com'
   showPwd.value = false
