@@ -6,11 +6,13 @@
       <div class="page-header">
         <span class="tag tag-cyan">灵活定价</span>
         <h1 class="page-title">选择适合你的方案</h1>
-        <p class="page-desc">Claude 镜像套餐与 API 套餐都在这里，按 Token 使用量计费，具体价格请前往淘宝店铺查看。</p>
-      </div>
+        <p class="page-desc">
+          目前本站提供 claude 镜像与 api 两种套餐服务，您可依据自己的需求选择合适的套餐。
+        </p>
 
-      <!-- 购买入口：独立组件放页面级（两个套餐共用同一批购买链接，不必每卡一份） -->
-      <PurchaseActions />
+        <!-- 购买入口：独立组件，挂在标题区里（两个套餐共用同一批购买链接，不必每卡一份） -->
+        <PurchaseActions />
+      </div>
 
       <div class="plan-grid">
         <ApiPlanCard :plan="mirrorPlan" :faka-url="fakaUrl">

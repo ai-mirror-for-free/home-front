@@ -21,7 +21,7 @@
       :href="fakaUrl"
       target="_blank"
       rel="noopener noreferrer"
-      class="purchase-btn btn btn-primary"
+      class="purchase-btn btn btn-outline"
     >
       立即购买
     </a>
@@ -51,7 +51,7 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
   gap: 14px;
-  margin: 0 auto 32px;
+  margin: 28px auto 0;
   max-width: 440px;
 }
 
