@@ -8,6 +8,7 @@
 
       <!-- Desktop Nav -->
       <ul class="nav-links">
+        <li><RouterLink to="/models" class="nav-link">模型广场</RouterLink></li>
         <li><RouterLink to="/pricing" class="nav-link">定价方案</RouterLink></li>
         <li><RouterLink to="/billing-rules" class="nav-link">计费规则</RouterLink></li>
         <li><RouterLink to="/profile" class="nav-link">个人中心</RouterLink></li>
@@ -68,6 +69,7 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu" :class="{ open: mobileOpen }">
+      <RouterLink to="/models" class="mobile-link" @click="mobileOpen=false">模型广场</RouterLink>
       <RouterLink to="/pricing" class="mobile-link" @click="mobileOpen=false">定价方案</RouterLink>
       <RouterLink to="/billing-rules" class="mobile-link" @click="mobileOpen=false">计费规则</RouterLink>
       <RouterLink to="/profile" class="mobile-link" @click="mobileOpen=false">个人中心</RouterLink>

@@ -18,6 +18,7 @@
           <button v-if="isLoggedIn" class="btn btn-primary btn-lg" @click="handleTryNow">立即体验</button>
           <RouterLink v-else to="/login" class="btn btn-primary btn-lg">立即体验</RouterLink>
           <RouterLink to="/pricing" class="btn btn-outline btn-lg">定价方案</RouterLink>
+          <RouterLink to="/models" class="btn btn-outline btn-lg">查看所有模型</RouterLink>
         </div>
         <div class="hero-stats">
           <div class="stat">

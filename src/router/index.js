@@ -4,6 +4,7 @@ import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import ForgotPassword from '../views/ForgotPassword.vue'
 import UserProfile from '../views/UserProfile.vue'
+import Models from '../views/Models.vue'
 import Pricing from '../views/Pricing.vue'
 import BillingRules from '../views/BillingRules.vue'
 
@@ -35,10 +36,9 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-    // 「模型广场」已下线（并入 api-console：登录后 /models 查看）。
-    // 路径保留做重定向，外部链接与搜索引擎快照仍会打这个地址。
     path: '/models',
-    redirect: '/pricing'
+    name: 'Models',
+    component: Models
   },
   {
     path: '/pricing',
