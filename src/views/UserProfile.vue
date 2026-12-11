@@ -215,6 +215,7 @@ import { useUserStore } from '@/stores/user'
 import { updateUserQuota, normalizeQuotaInfo } from '@/api/register'
 import { getPurchaseLinks, DEFAULT_TAOBAO_URL } from '@/api/siteLinks'
 import { redeemCode } from '@/api/admin' // 假设redeemCode函数在admin.js中
+import { consoleBase } from '@/lib/consoleUrl'
 
 const userStore = useUserStore()
 const router = useRouter()
@@ -333,7 +334,7 @@ const goToClaudeMirror = () => {
  * 与「开始聊天」同一套约定：URL 带 `?token=`，控制台启动时吸收进 localStorage 并把
  * 参数从地址栏抹掉（`api-console/src/lib/tokenUrl.ts`），用户不用再输一次密码。
  *
- * 本地测试（hostname 是 IP）显式指向 5184，避免按域名规则算出 `api.28.13` 这种废地址。
+ * 本地测试（hostname 是 IP）由 `lib/consoleUrl.js` 指向 5184，避免按域名规则算出 `api.28.13` 这种废地址。
  */
 const goToApiConsole = () => {
   const token = userStore.getToken();
@@ -345,12 +346,7 @@ const goToApiConsole = () => {
     alert('请先登录');
     return;
   }
-  const host = window.location.hostname;
-  const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(host);
-  const base = isIp
-    ? `${window.location.protocol}//${host}:5184`
-    : `https://api.${host.split('.').slice(-2).join('.')}`;
-  window.open(`${base}/keys?token=${encodeURIComponent(token)}`, '_blank');
+  window.open(`${consoleBase()}/keys?token=${encodeURIComponent(token)}`, '_blank');
 }
 
 // 获取用户额度信息
