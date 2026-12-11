@@ -39,8 +39,13 @@
   --gradient-text: none;
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 字体（D-115）：原来走 Google Fonts 外链（Cormorant Garamond + Outfit），国内易被阻塞；
+     改为自托管 Anthropic Sans/Serif（fonts-anthropic.css，与 claude_web 同一份文件）。
+     拉丁用 Anthropic，中文回退系统 CJK —— woff2 不含 CJK 字形，中文观感不变。 */
+  --font-display: 'Anthropic Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong,
+    Georgia, 'Times New Roman', serif;
+  --font-body: 'Anthropic Sans', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
 
   /* Spacing - airy */
   --space-xs: 0.5rem;
@@ -280,7 +285,7 @@ a:hover { color: var(--color-accent); }
   --el-color-primary-light-9: #EDE9E3;
   --el-color-primary-dark-2: #6E5A42;
   --el-border-radius-base: 10px;
-  --el-font-family: 'Outfit', -apple-system, sans-serif;
+  --el-font-family: var(--font-body);
 }
 
 /* Animations */

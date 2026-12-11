@@ -1,0 +1,30 @@
+/**
+ * Anthropic Sans / Serif 自托管字体（D-115）。
+ *
+ * 源文件与 claude_web 同一份：`claude_web/src/assets/fonts/anthropic/`（镜像自 claude.ai 当前字体面）。
+ * 三站（api-console / home-front / home-admin）各自带一份拷贝，不复用 claude_web 的路径——
+ * 三个站是独立构建、独立 dist，跨站引字体要加 CORS 且把可用性绑在别的站上，不值得。
+ *
+ * **只声明 Latin 面**：这两个 woff2 不含 CJK 字形，中文仍走 token 里 Anthropic 后面的
+ * PingFang / 微软雅黑 / 宋体。要中文也统一得引几 MB 的 CJK 字体，本项目不做（claude_web 也没做）。
+ *
+ * 字重范围 `300 800` 必须保留：可变字体注册成固定字重会丢掉中间权重（门户标题用到 300/400，
+ * 后台表格 500/600），与 claude_web 的 `src/fonts/anthropic.css` 一致。
+ */
+
+@font-face {
+  font-family: 'Anthropic Sans';
+  src: url('../assets/fonts/anthropic/AnthropicSans-Variable.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: 'dlig' 0;
+}
+
+@font-face {
+  font-family: 'Anthropic Serif';
+  src: url('../assets/fonts/anthropic/AnthropicSerif-Variable.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
