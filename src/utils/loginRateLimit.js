@@ -32,7 +32,7 @@ export function parseLoginRateLimit(body, headerRetryAfter = null) {
 }
 
 /** 剩余秒数 → 「2 分 35 秒」/「35 秒」 */
-export function formatCountdown(seconds) {
+function formatCountdown(seconds) {
   const total = Math.max(0, Math.floor(seconds))
   const minutes = Math.floor(total / 60)
   const rest = total % 60

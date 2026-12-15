@@ -276,18 +276,6 @@ a:hover { color: var(--color-accent); }
   background: radial-gradient(circle, rgba(139,115,85,0.08) 0%, transparent 70%);
 }
 
-/* Element Plus theme overrides */
-:root {
-  --el-color-primary: #8B7355;
-  --el-color-primary-light-3: #A69076;
-  --el-color-primary-light-5: #BFA88E;
-  --el-color-primary-light-7: #D4C0A6;
-  --el-color-primary-light-9: #EDE9E3;
-  --el-color-primary-dark-2: #6E5A42;
-  --el-border-radius-base: 10px;
-  --el-font-family: var(--font-body);
-}
-
 /* Animations */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }

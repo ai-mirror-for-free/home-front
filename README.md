@@ -1,79 +1,39 @@
-# NexusAI Portal — Vue3 + Vite
+# ChatKeeper 门户站（home-front）
 
-一站式 AI 门户网站，对接 OpenWebUI，支持模型展示、登录注册、套餐购买。
+Vue 3 + Vite 单页应用：注册 / 登录 / 个人中心 / 模型广场 / 定价方案 / 计费规则。
+后端接口全部走 `/api`（lobeai 门户服务）与 `/api/v1`（claude_agent）。
 
-## 快速启动
+## 本地开发
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://0.0.0.0:5180，/api 代理到本机各测试服务
+npm run build   # 产物输出到 dist/
 ```
 
-## 项目结构
+端口与代理说明见 `vite.config.js`（端口固定 5180，见 D-072）。
+
+## 目录结构
 
 ```
 src/
-├── components/
-│   ├── AppNav.vue        # 顶部导航栏（固定吸顶）
-│   └── AppFooter.vue     # 页脚
-├── views/
-│   ├── Home.vue          # 首页（Hero + 模型展示 + 功能 + FAQ）
-│   ├── Models.vue        # 模型广场（筛选 + 完整列表）
-│   ├── Pricing.vue       # 定价方案（月付/年付切换 + 套餐对比）
-│   ├── Login.vue         # 登录页
-│   └── Register.vue      # 注册页
-├── router/index.js       # 路由配置
-├── styles/global.css     # 全局样式 + Design Token
-└── main.js
+├── api/            # 接口封装（register / reset-password / notice / siteLinks / admin）
+├── components/     # 导航、页脚、公告弹窗、套餐卡、购买入口、悬浮图标、运行时守卫
+├── composables/    # 公告状态
+├── lib/            # 小工具（consoleUrl）
+├── router/         # 路由与登录守卫
+├── stores/         # 用户状态（localStorage 持久化）
+├── styles/         # 全局样式 + 自托管字体（Anthropic Sans/Serif，D-115）
+├── utils/          # token 续期、登录限流文案
+└── views/          # 首页 / 登录 / 注册 / 找回密码 / 个人中心 / 模型广场 / 定价 / 计费规则
 ```
 
-## 对接 OpenWebUI
+## 部署
 
-### 登录/注册 API
-在 `Login.vue` 和 `Register.vue` 中找到 `handleLogin` / `handleRegister` 函数，替换注释处的 fetch 调用：
+前端产物由代码服务器 `npm run build` 后 `rsync` 到 A 端站点目录：
 
-```js
-// Login.vue handleLogin()
-const res = await fetch('/api/auth/login', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email: form.value.email, password: form.value.password })
-})
-const data = await res.json()
-// 登录成功后跳转到 OpenWebUI
-window.location.href = 'http://your-openwebui-url'
-```
+- 目标：`/opt/1panel/www/sites/www.yang-sjq.cn/index/dist/`
+- **只推 `dist/`，不要推 `index/`**（同级还有 `BingSiteAuth.xml`、`404.html`，`--delete` 会误删）
+- A 端不装 node_modules，不在服务器上 build
 
-### Vite 代理配置
-`vite.config.js` 中已预配置代理，修改 target 为你的 OpenWebUI 地址：
-
-```js
-proxy: {
-  '/api': {
-    target: 'http://your-openwebui-url',
-    changeOrigin: true,
-    rewrite: (path) => path.replace(/^\/api/, '')
-  }
-}
-```
-
-## 自定义品牌
-
-1. **网站名称**：全局搜索替换 `NexusAI` 为你的品牌名
-2. **颜色主题**：修改 `src/styles/global.css` 中的 CSS 变量
-3. **模型列表**：修改 `Models.vue` 中的 `allModels` 数组
-4. **定价方案**：修改 `Pricing.vue` 中的 `plans` 数组
-5. **ICP 备案号**：修改 `AppFooter.vue` 底部
-
-## 支付集成建议
-
-- **支付宝/微信支付**：接入对应官方 SDK，在购买套餐时调用
-- **套餐购买**：在 `Pricing.vue` 的"立即订阅"按钮添加跳转至支付页逻辑
-- **额度系统**：建议自建后端记录用户 Token 消耗，或使用 OpenWebUI 内置额度管理
-
-## 生产构建
-
-```bash
-npm run build    # 输出到 dist/
-npm run preview  # 本地预览构建产物
-```
+管理员后台不在这里，见独立仓 `home-admin`。

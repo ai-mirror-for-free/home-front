@@ -22,8 +22,7 @@ export default defineConfig({
       '/api/v1': {
         target: CLAUDE_AGENT_TARGET,
         changeOrigin: true,
-        secure: false,
-        rewrite: (path) => path
+        secure: false
       },
       // 模型广场定价：线上由 nginx `location /api/pricing → :25142`（new-api）直出，
       // 本地没有这段 nginx，必须自己代理，否则 /models 空列表。

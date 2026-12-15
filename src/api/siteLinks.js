@@ -45,7 +45,7 @@ function isSafeUrl(url) {
  * @param {string} key      后台配置 key，如 fakaUrl / tbUrl
  * @param {string} fallback 取不到时的兜底链接
  */
-export async function getSiteLink(key, fallback = '') {
+async function getSiteLink(key, fallback = '') {
   try {
     const res = await fetch(`${API_BASE}/text/${key}`, {
       headers: { Accept: 'application/json' }
@@ -76,10 +76,4 @@ export async function getPurchaseLinks() {
     fakaUrl: faka,
     taobaoUrl: taobao
   }
-}
-
-export default {
-  getSiteLink,
-  getPurchaseLinks,
-  DEFAULT_TAOBAO_URL
 }

@@ -30,8 +30,7 @@
 <script setup>
 // 套餐卡：定价方案（Claude 镜像）与 API 套餐页共用，避免两处各写一份卡片与样式
 defineProps({
-  plan: { type: Object, required: true },
-  fakaUrl: { type: String, default: '' }
+  plan: { type: Object, required: true }
 })
 </script>
 

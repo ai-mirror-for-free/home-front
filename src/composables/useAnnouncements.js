@@ -116,12 +116,6 @@ async function maybeAutoShow() {
   }, 500)
 }
 
-function openLatest() {
-  state.selected = null
-  state.view = 'latest'
-  state.open = true
-}
-
 function openList() {
   if (!state.enabled) return
   state.selected = null
@@ -163,7 +157,6 @@ export function useAnnouncements() {
     load,
     maybeAutoShow,
     maybeOpenFromUrl,
-    openLatest,
     openList,
     openDetail,
     backToList,

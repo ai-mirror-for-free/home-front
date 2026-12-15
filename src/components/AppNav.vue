@@ -92,7 +92,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useAnnouncements } from '@/composables/useAnnouncements'
@@ -112,10 +112,6 @@ function openAnnouncementsFromMenu() {
   openAnnouncementList()
   mobileOpen.value = false
 }
-
-const isAdmin = computed(() => {
-  return userStore.state.isAdmin || localStorage.getItem('adminToken') !== null
-})
 
 function toggleDropdown() {
   showDropdown.value = !showDropdown.value

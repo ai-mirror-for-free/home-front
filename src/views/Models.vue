@@ -199,18 +199,6 @@ const getModelIcon = (series) => {
   return icons[series] || '/icon/grok.svg'
 }
 
-// 获取模型渐变
-const getModelGradient = (series) => {
-  const gradients = {
-    gemini: '#4285f4',
-    'x-ai': '#1A1A1A',
-    openai: '#10a37f',
-    anthropic: '#B8743E',
-    other: '#6b7280'
-  }
-  return gradients[series] || gradients.other
-}
-
 // 获取模型
 async function fetchModels() {
   try {
@@ -234,9 +222,6 @@ async function fetchModels() {
             id: item.model_name,
             provider: provider,
             name: name,
-            fullName: item.model_name,
-            emoji: '🤖',
-            gradient: getModelGradient(series),
             tag: cardTag,
             tagClass: getModelTagClass(cardTag),
             desc: getModelDesc(name, item),

@@ -210,7 +210,6 @@
 
 <script setup>
 import { computed, reactive, ref, watch, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { updateUserQuota, normalizeQuotaInfo } from '@/api/register'
 import { getPurchaseLinks, DEFAULT_TAOBAO_URL } from '@/api/siteLinks'
@@ -218,8 +217,6 @@ import { redeemCode } from '@/api/admin' // 假设redeemCode函数在admin.js中
 import { consoleBase } from '@/lib/consoleUrl'
 
 const userStore = useUserStore()
-const router = useRouter()
-const isSupportDropdownVisible = ref(false)
 const loadingQuota = ref(false)
 
 // 新增兑换码相关变量
@@ -249,7 +246,6 @@ async function fetchPurchaseLinks() {
 
 // 使用计算属性来响应式地获取用户信息
 const userInfo = computed(() => userStore.state.userInfo)
-const subscriptionInfo = computed(() => userStore.state.subscriptionInfo)
 const quotaInfo = computed(() => userStore.state.quotaInfo)
 
 /**
@@ -272,35 +268,12 @@ watch(
   { immediate: true },
 )
 
-// 判断是否为管理员角色
-const isAdmin = computed(() => {
-  return userInfo.value.role === 'admin'
-})
-
-// 客服支持选项
-const supportOptions = [
-  {
-    title: '在线客服',
-    desc: '工作日 9:00-18:00 提供服务',
-    link: '#contact'
-  },
-  {
-    title: 'QQ群',
-    desc: '加入技术支持群获取帮助',
-    link: '#qqgroup'
-  }
-]
-
 // 格式化套餐类型 (来自后端 plans[].type)
 const formatPlanType = (type) => {
   const map = {
     'claude code': 'Claude',
   }
   return map[type] || type
-}
-
-const toggleSupportDropdown = () => {
-  isSupportDropdownVisible.value = !isSupportDropdownVisible.value
 }
 
 const goToClaudeMirror = () => {

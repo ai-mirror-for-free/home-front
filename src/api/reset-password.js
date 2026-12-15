@@ -50,7 +50,3 @@ export async function resetPassword({ username, email }) {
   
   return response.data
 }
-
-export default {
-  resetPassword
-}

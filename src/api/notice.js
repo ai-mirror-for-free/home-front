@@ -52,5 +52,3 @@ export async function ackNotice(hash, source = 'portal') {
     return false
   }
 }
-
-export default { getAnnouncements, ackNotice }

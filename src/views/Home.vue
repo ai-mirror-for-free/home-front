@@ -168,7 +168,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useUserStore } from '@/stores/user'
 
 const modelCount = ref('50+')
@@ -193,24 +193,6 @@ function handleTryNow() {
   if (sessionId) targetUrl += `&session_id=${encodeURIComponent(sessionId)}`
   window.open(targetUrl, '_blank')
 }
-
-async function fetchModelCount() {
-  try {
-    const response = await fetch('/api/available-models')
-    if (response.ok) {
-      const data = await response.json()
-      if (data && data.svip && data.svip.modele_list) {
-        modelCount.value = data.svip.modele_list.length + '+'
-      }
-    }
-  } catch (error) {
-    console.log('获取模型数量失败，使用默认值')
-  }
-}
-
-onMounted(() => {
-  // fetchModelCount()
-})
 
 </script>
 

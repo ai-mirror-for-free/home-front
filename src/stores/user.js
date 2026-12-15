@@ -29,13 +29,6 @@ const restoreState = () => {
       expires_at: null
     },
     permissions: {},
-    subscriptionInfo: {
-      planName: '专业版',
-      planType: 'cyan', // 对应样式类
-      expiryDate: '2024年12月31日',
-      daysLeft: 245,
-      isActive: true
-    },
     quotaInfo: {
       email: '',
       currency: 'CNY',
@@ -70,16 +63,8 @@ Object.defineProperty(state, '_watcher', {
   }
 });
 
-// 重写属性设置器，使其触发保存
-const originalUserInfo = { ...state.userInfo };
-const originalAuthInfo = { ...state.authInfo };
-const originalPermissions = { ...state.permissions };
-const originalSubscriptionInfo = { ...state.subscriptionInfo };
-const originalQuotaInfo = { ...state.quotaInfo };
-const originalIsLoggedIn = state.isLoggedIn;
-
 // 保存状态变更的代理
-const createProxy = (target, key) => {
+const createProxy = (target) => {
   return new Proxy(target, {
     set(obj, prop, value) {
       obj[prop] = value;
@@ -90,11 +75,10 @@ const createProxy = (target, key) => {
 };
 
 // 为各个对象创建代理
-state.userInfo = createProxy(state.userInfo, 'userInfo');
-state.authInfo = createProxy(state.authInfo, 'authInfo');
-state.permissions = createProxy(state.permissions, 'permissions');
-state.subscriptionInfo = createProxy(state.subscriptionInfo, 'subscriptionInfo');
-state.quotaInfo = createProxy(state.quotaInfo, 'quotaInfo');
+state.userInfo = createProxy(state.userInfo);
+state.authInfo = createProxy(state.authInfo);
+state.permissions = createProxy(state.permissions);
+state.quotaInfo = createProxy(state.quotaInfo);
 
 export function useUserStore() {
   const login = (userData, authData = null, permissionsData = null) => {
@@ -174,10 +158,6 @@ export function useUserStore() {
     localStorage.removeItem('userStore');
   };
 
-  const updateSubscription = (subscriptionData) => {
-    Object.assign(state.subscriptionInfo, subscriptionData);
-  };
-
   const updateQuotaInfo = (quotaData) => {
     Object.assign(state.quotaInfo, quotaData);
   };
@@ -212,7 +192,6 @@ export function useUserStore() {
     state: readonly(state),
     login,
     logout,
-    updateSubscription,
     updateQuotaInfo,
     updateToken,
     getToken,

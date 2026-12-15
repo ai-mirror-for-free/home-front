@@ -2,10 +2,7 @@
   <div id="app">
     <!-- 公告：大字报 + 全部公告（一个组件三个视图，D-087） -->
     <AnnouncementModal />
-    <!-- 非管理员页面显示顶部导航栏 -->
-    <template v-if="!isAdminRoute">
-      <AppNav />
-    </template>
+    <AppNav />
     <RouterView />
     <AppFooter />
     <!-- 固定悬浮图标 -->
@@ -16,7 +13,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { decodeExp, isTokenExpiringSoon, refreshTokenSilently, setupTokenAutoRefresh } from '@/utils/tokenRefresh'
@@ -29,11 +26,6 @@ import RuntimeGuard from './components/RuntimeGuard.vue'
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
-
-// 判断是否为管理员相关路由
-const isAdminRoute = computed(() => {
-  return route.path.startsWith('/admin')
-})
 
 /**
  * 凭证终态失效的统一出口（2026-11-02）

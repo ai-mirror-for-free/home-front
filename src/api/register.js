@@ -101,7 +101,7 @@ export async function updateUserQuota({ username, email }) {
 }
 
 // 提取首选套餐（claude code）
-export function pickClaudeCodePlan(quotaResp) {
+function pickClaudeCodePlan(quotaResp) {
   if (!quotaResp || !Array.isArray(quotaResp.plans)) return null
   return quotaResp.plans.find(p => p.type === 'claude code') || quotaResp.plans[0] || null
 }
@@ -122,10 +122,4 @@ export function normalizeQuotaInfo(quotaResp) {
     expired_time: 0,
 plan_level: plan && plan.has_key ? 'claude code' : ''
   }
-}
-
-export default {
-  sendVerificationCode,
-  register,
-  updateUserQuota
 }

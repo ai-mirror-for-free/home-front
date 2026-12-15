@@ -15,12 +15,12 @@
       </div>
 
       <div class="plan-grid">
-        <ApiPlanCard :plan="mirrorPlan" :faka-url="fakaUrl">
+        <ApiPlanCard :plan="mirrorPlan">
           <template #footer>
             <RouterLink to="/billing-rules" class="plan-detail-link">查看计费规则 →</RouterLink>
           </template>
         </ApiPlanCard>
-        <ApiPlanCard :plan="apiPlan" :faka-url="fakaUrl">
+        <ApiPlanCard :plan="apiPlan">
           <template #footer>
             <RouterLink to="/profile" class="plan-detail-link">进入个人中心兑换 →</RouterLink>
           </template>
@@ -80,17 +80,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import {
-  getPurchaseLinks,
-  DEFAULT_TAOBAO_URL as defaultTaobaoUrlConstant
-} from '@/api/siteLinks'
+import { ref } from 'vue'
 import ApiPlanCard from '@/components/ApiPlanCard.vue'
 import PurchaseActions from '../components/PurchaseActions.vue'
-
-// 「前往查看套餐价格」跳转的发卡网址（后台配置管理 → 发卡网址）
-// 未配置时 getPurchaseLinks 已回退到淘宝链接，这里初值也先给淘宝链接避免空 href
-const fakaUrl = ref(defaultTaobaoUrlConstant)
 
 const mirrorPlan = ref({
   id: 'mirror-vip',
@@ -98,7 +90,6 @@ const mirrorPlan = ref({
   subtitle: 'Claude 镜像 · 全功能',
   iconSrc: '/icon/anthropic.svg',
   iconBg: 'rgba(56,189,248,0.15)',
-  taobaoUrl: defaultTaobaoUrlConstant,
   features: [
     { text: '按 Token 使用量计费', included: true },
     { text: 'Claude 全系模型访问 (Opus / Sonnet / Haiku)', included: true },
@@ -115,7 +106,6 @@ const apiPlan = ref({
   subtitle: 'API 接口 · 全模型',
   iconSrc: '/icon/openrouter.svg',
   iconBg: 'rgba(167,139,250,0.15)',
-  taobaoUrl: defaultTaobaoUrlConstant,
   features: [
     { text: '按 Token 使用量计费', included: true },
     { text: 'Claude / Gemini / OpenAI 全系模型', included: true },
@@ -128,17 +118,6 @@ const apiPlan = ref({
     { text: '官方渠道 Token，不降级不换模型', included: true },
     { text: '技术支持', included: true },
   ],
-})
-
-onMounted(async () => {
-  try {
-    const links = await getPurchaseLinks()
-    fakaUrl.value = links.fakaUrl
-    mirrorPlan.value.taobaoUrl = links.taobaoUrl
-    apiPlan.value.taobaoUrl = links.taobaoUrl
-  } catch (error) {
-    console.log('获取购买链接失败，使用默认链接')
-  }
 })
 </script>
 
