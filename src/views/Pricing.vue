@@ -120,7 +120,7 @@ const apiPlan = ref({
     { text: '按 Token 使用量计费', included: true },
     { text: 'Claude / Gemini / OpenAI 全系模型', included: true },
     { text: '统一 API Key · 对话 / 工具调用 / 多模态', included: true },
-    { text: '对接自有应用 / OpenWebUI等', included: true },
+    { text: '对接自有应用 / Claude Code 等', included: true },
     { text: '支持高并发，面向生产环境', included: true },
     { text: '支持批量脚本与自动化调用', included: true },
     { text: '支持自定义后端接入 (自建服务/中转网关)', included: true },
