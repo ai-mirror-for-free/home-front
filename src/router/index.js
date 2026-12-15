@@ -7,7 +7,6 @@ import UserProfile from '../views/UserProfile.vue'
 import Models from '../views/Models.vue'
 import Pricing from '../views/Pricing.vue'
 import BillingRules from '../views/BillingRules.vue'
-import { consoleModelsUrl } from '../lib/consoleUrl'
 
 const routes = [
   {
@@ -37,16 +36,11 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-    // 模型广场已迁到 api-console（D-097 第 8 条，2026-12 落地，免登录）。
-    // 门户这一页不再展示，只做外站跳转；老链接/收藏/搜索引擎快照仍然能到。
-    // component 保留作兜底（跳转被浏览器拦时仍能渲染旧页，不会白屏）。
+    // 主站保留自己的模型广场（D-137，2026-12-15 推翻 D-117 第②条外跳）。
+    // api-console 的 /models 是 API 站自己的广场（带人民币计价），两站互不替换。
     path: '/models',
     name: 'Models',
-    component: Models,
-    beforeEnter() {
-      window.location.replace(consoleModelsUrl())
-      return false
-    }
+    component: Models
   },
   {
     path: '/pricing',
