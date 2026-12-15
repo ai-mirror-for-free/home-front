@@ -17,8 +17,9 @@
  * 1) 版本检测：静态站部署新版本后，用户停留在旧页面上不会自己更新。
  *    这里比对「服务端 index.html 引用的入口 JS」与「当前页面实际加载的入口 JS」，
  *    不一致就自动刷新；如果用户正在输入（草稿没发出去），改为底部提示条，由用户点。
- * 2) 登录失效提示：API 层收到 401 时派发 app:auth-expired，
- *    这里延迟确认（避免 token 静默续期造成的误报）后给出「去登录」入口。
+ *
+ * 注：登录失效由 App.vue（`/auth/me` 401）与 utils/tokenRefresh（连续 401/403 熔断）统一处理，
+ * 这里不再监听（原 `app:auth-expired` 事件从未有派发方，2026-12 删除）。
  */
 import { onMounted, onUnmounted, ref } from 'vue'
 
@@ -29,7 +30,6 @@ const notice = ref(null)
 let reloading = false
 let checkTimer = null
 let firstTimer = null
-let authTimer = null
 
 // 当前页面实际加载的入口 JS（生产构建形如 /assets/index-xxxx.js）
 const CURRENT_ENTRY = detectEntry()
@@ -84,34 +84,12 @@ async function checkVersion() {
   window.location.reload()
 }
 
-function onAuthExpired() {
-  if (location.pathname.startsWith('/login') || location.pathname.startsWith('/register')) return
-  // token 可能在毫秒内被静默续期：延迟确认，token 换了就忽略
-  const snapshot = localStorage.getItem('token') || ''
-  clearTimeout(authTimer)
-  authTimer = setTimeout(() => {
-    const now = localStorage.getItem('token') || ''
-    if (now !== snapshot) return
-    if (location.pathname.startsWith('/login')) return
-    notice.value = {
-      type: 'warn',
-      text: '登录状态已失效，请重新登录',
-      btn: '去登录',
-      action: () => {
-        const back = encodeURIComponent(location.pathname + location.search)
-        window.location.href = `/login?redirect=${back}`
-      }
-    }
-  }, 5000)
-}
-
 function onVisible() {
   if (document.hidden) return
   checkVersion() // 切回前台立即查一次版本
 }
 
 onMounted(() => {
-  window.addEventListener('app:auth-expired', onAuthExpired)
   document.addEventListener('visibilitychange', onVisible)
   // dev 环境（vite）没有 assets/index-*.js，CURRENT_ENTRY 为 null，不启动版本检测
   if (CURRENT_ENTRY) {
@@ -125,11 +103,9 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('app:auth-expired', onAuthExpired)
   document.removeEventListener('visibilitychange', onVisible)
   if (checkTimer) clearInterval(checkTimer)
   if (firstTimer) clearTimeout(firstTimer)
-  if (authTimer) clearTimeout(authTimer)
 })
 </script>
 
@@ -159,8 +135,7 @@ onUnmounted(() => {
   background: #fdf6ee;
 }
 
-.rg-info {
-  border-color: #cfe0d8;
+.rg-info {  border-color: #cfe0d8;
   background: #f2f8f5;
 }
 
