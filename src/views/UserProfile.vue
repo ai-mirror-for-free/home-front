@@ -8,6 +8,7 @@
       <div class="profile-header">
         <h1 class="page-title">个人中心</h1>
         <p class="page-subtitle">管理您的账户和订阅服务</p>
+        <p v-if="apiOpenFailed" class="api-open-failed">API 接入没开通，请再登录一次后再进 API 控制台。</p>
       </div>
 
       <div class="profile-grid">
@@ -210,13 +211,17 @@
 
 <script setup>
 import { computed, reactive, ref, watch, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { updateUserQuota, normalizeQuotaInfo } from '@/api/register'
 import { getPurchaseLinks, DEFAULT_TAOBAO_URL } from '@/api/siteLinks'
 import { redeemCode } from '@/api/admin' // 假设redeemCode函数在admin.js中
-import { consoleBase } from '@/lib/consoleUrl'
+import { apiConsoleUrl } from '@/lib/apiConsoleJump'
 
 const userStore = useUserStore()
+const route = useRoute()
+const router = useRouter()
+const apiOpenFailed = computed(() => route.query.apiOpen === 'failed')
 const loadingQuota = ref(false)
 
 // 新增兑换码相关变量
@@ -309,7 +314,21 @@ const goToClaudeMirror = () => {
  *
  * 本地测试（hostname 是 IP）由 `lib/consoleUrl.js` 指向 5184，避免按域名规则算出 `api.28.13` 这种废地址。
  */
-const goToApiConsole = () => {
+async function hasApiCredential(token) {
+  try {
+    const r = await fetch('/api/v2/account/overview', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    if (!r.ok) return false
+    const body = await r.json()
+    return !!(body && body.data && body.data.credential_ok)
+  } catch (e) {
+    console.warn('[api-console] credential check failed', e)
+    return false
+  }
+}
+
+const goToApiConsole = async () => {
   const token = userStore.getToken();
   if (!activated.value.api) {
     alert('尚未开通 API 套餐，请先在淘宝购买或使用激活码兑换');
@@ -319,7 +338,14 @@ const goToApiConsole = () => {
     alert('请先登录');
     return;
   }
-  window.open(`${consoleBase()}/keys?token=${encodeURIComponent(token)}`, '_blank');
+  // 没凭据不进 API 站（那里分组下拉会是空的）。回主站登录页重输一次密码。
+  if (!(await hasApiCredential(token))) {
+    router.push({ path: '/login', query: { openApi: '1', apiNext: '/keys' } })
+    return
+  }
+  const refreshToken = localStorage.getItem('refresh_token') || ''
+  const sessionId = localStorage.getItem('currentSessionId') || ''
+  window.open(apiConsoleUrl(token, refreshToken, sessionId, '/keys'), '_blank');
 }
 
 // 获取用户额度信息
@@ -429,6 +455,12 @@ onMounted(() => {
 .page-subtitle {
   color: var(--text-secondary);
   font-size: 1.1rem;
+}
+
+.api-open-failed {
+  margin: 12px 0 0;
+  color: #b42318;
+  font-size: 0.95rem;
 }
 
 .profile-grid {

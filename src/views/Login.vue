@@ -87,6 +87,7 @@ import {
   buildRateLimitMessage,
   parseLoginRateLimit
 } from '@/utils/loginRateLimit'
+import { apiConsoleUrl } from '@/lib/apiConsoleJump'
 
 const router = useRouter()
 const route = useRoute()
@@ -226,6 +227,21 @@ async function handleLogin() {
       email: data.email,
       password: form.value.password
     }))
+
+    // 从 API 控制台或个人中心过来的「开通凭据」登录：成功才打开 API 站。
+    // 平时登录不弹 API 站（D-149）。签发失败停在个人中心，不来回跳。
+    if (route.query.openApi === '1') {
+      if (data.credential_ok) {
+        window.open(
+          apiConsoleUrl(accessToken, refreshToken, data.session_id, route.query.apiNext),
+          '_blank',
+        )
+        window.location.href = '/profile'
+      } else {
+        window.location.href = '/profile?apiOpen=failed'
+      }
+      return
+    }
 
     // 登录成功后整页跳转（而非 SPA 路由）：确保所有页面/组件重新初始化，
     // 不残留登录前的旧数据（未读数、列表缓存等）。
