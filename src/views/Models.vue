@@ -22,7 +22,12 @@
       </div>
 
       <!-- Models Grid -->
-      <div v-if="loading" class="models-grid loading-grid">
+      <section v-if="staticView" class="card">
+        <h2>如何选择模型</h2>
+        <p>先按 Claude、Gemini 或 GPT 系列筛选，再根据模型说明和能力标签确认是否适合你的任务。处理图片时请检查视觉能力，接入应用前请核对密钥可用的模型。</p>
+        <p>启用 JavaScript 可加载实时列表。也可以查看 <RouterLink to="/billing-rules">计费规则</RouterLink>。</p>
+      </section>
+      <div v-else-if="loading" class="models-grid loading-grid">
         <div v-for="i in 6" :key="i" class="model-card card loading-card">
           <div class="loading-placeholder"></div>
         </div>
@@ -95,6 +100,7 @@ const modelSeries = [
 
 const activeSeries = ref('gemini')
 const allModels = ref([])
+const staticView = import.meta.env.SSR
 const loading = ref(true)
 
 // 从模型名称中提取版本号用于排序

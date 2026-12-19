@@ -167,3 +167,15 @@ scp -r dist root@<服务器IP>:/opt/1panel/www/sites/www.yang-sjq.cn/index/
 ```
 
 适用场景：仅前端代码 / 样式变更，后端接口不变。
+
+## 双域名与 SEO 验收（D-165，2026-12-19）
+
+门户规范域名为 https://www.chat-keeper.com，原 ai.chat-keeper.com 继续提供同路径访问。
+使用 npm run build 完成客户端和静态 HTML 两步构建。仅运行 vite build 会缺少搜索元数据、robots.txt 和 sitemap.xml。
+
+上线前由运维核对两个域名实际命中的站点配置。在现有 redirect/cache-headers.conf 合并 D-165 的 location 块，保留现网其他规则。先检查 OpenResty 配置再重载。旧产物下该规则回退到原入口，可先应用规则再发静态文件。
+静态文件同步到站点 index/dist/ 后清理两个域名的 HTML、robots.txt 和 sitemap.xml 缓存。
+
+逐个直访 /、/models、/pricing、/billing-rules，确认首个响应为 200、类型为 text/html、源代码包含正文和唯一 www 同路径 canonical，无跨域或补斜杠跳转。登录、注册、找回密码、个人中心检查 noindex。用老用户浏览器在 ai 域确认登录状态和兑换入口。
+检查 Cloudflare 安全事件和站长工具的真实抓取结果。确认站点地图返回 XML 后提交 www 与 pages 各自的地图。
+回滚时重新构建旧版本并同步静态产物、清缓存，必要时撤掉新增 location 块并重新检查配置、重载。

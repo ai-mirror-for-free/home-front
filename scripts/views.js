@@ -1,0 +1,5 @@
+export { default as Home } from '../src/views/Home.vue'
+export { default as Models } from '../src/views/Models.vue'
+export { default as Pricing } from '../src/views/Pricing.vue'
+export { default as BillingRules } from '../src/views/BillingRules.vue'
+export { default as Footer } from '../src/components/AppFooter.vue'

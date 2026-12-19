@@ -3,7 +3,7 @@ import { reactive, readonly } from 'vue';
 
 // 从localStorage恢复状态
 const restoreState = () => {
-  const storedState = localStorage.getItem('userStore');
+  const storedState = import.meta.env.SSR ? null : localStorage.getItem('userStore');
   if (storedState) {
     try {
       return JSON.parse(storedState);

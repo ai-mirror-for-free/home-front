@@ -4,6 +4,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="logo">chat-keeper</div>
+          <p>ChatKeeper 是第三方服务，与 Anthropic 官方无隶属关系。</p>
           <p>专注 Claude 全系大模型，提供 Claude 镜像与 API 套餐两种使用方式。一个账号，畅享 Claude 顶尖模型。</p>
         </div>
         <div class="footer-col">
